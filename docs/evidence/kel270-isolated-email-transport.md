@@ -1,0 +1,13 @@
+# KEL-270 — isolated email transport
+
+Implemented: Identity PR [52](https://github.com/kelolakelas/kelolakelas-identity-service/pull/52), squash `0f8eae42a605eb25b4f8a3841e61d8b2a2c6619a`; Billing PR [43](https://github.com/kelolakelas/kelolakelas-billing-service/pull/43), squash `205744bf5643f8d672ded4813efb9282b1684952`. Required exact-head PR gates passed; both commits were fetched and proved ancestors of origin/main.
+
+`RESEND_BASE_URL` is trusted operator configuration, not request input. Unset defaults to `https://api.resend.com/`. Optional HTTPS origins keep standard certificate verification. Plain HTTP requires a literal loopback IP (e.g. `http://127.0.0.1:9009` or `http://[::1]:9009`); DNS localhost and remote HTTP are rejected. Userinfo, query (including empty `?`), fragment, non-root path, invalid port and whitespace are rejected at config loading. Clients reject redirects without sending to the destination. Do not configure a third-party origin with real credentials or customer data.
+
+Both services POST `/emails`. Identity uses SDK BaseURL, preserving invitation/reset content and ten-second HTTP timeout. Billing transaction email and subscription worker share the configured bounded client; bearer authorization, idempotency, context and status error behavior are retained. No global transport rewrite, TLS bypass, database/schema or email business-policy change.
+
+Verification actually run in both issue worktrees: `go test -race ./...`, `go vet ./...`, `git diff --check` all exit0. New config tests exercise valid/unsafe URL matrix and startup rejection. Identity actual email service sends invitation and password reset into an HTTP loopback sink (two measured requests with JSON payload and dummy bearer); Billing actual client sends one observed payload with dummy bearer/idempotency and canceled context sends no extra request. Each redirect test observes zero requests at the redirect target. Existing Billing timeout tests pass. No external provider connection or real email was used. Tests requiring optional database fixtures retain their repository-defined conditional skips; this is transport acceptance, not whole-stack parity evidence.
+
+Prior docs did not document a supported local email endpoint. This adds that capability and narrows the local-testing limitation, not a claim that the migration harness or its full callback/parity suite is complete. No separate review session ran under owner token budget; implementer security self-check plus CI gate performed.
+
+For isolated testing set `RESEND_BASE_URL` to the sandbox-local loopback sink and use dummy API key/from/recipient only. Reset or omit it when using the production Resend origin. Academic's separate email dispatcher is unchanged.

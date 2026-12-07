@@ -1,5 +1,7 @@
 # Billing service (`kelolakelas-billing-service`)
 
+**Implemented (KEL-270):** validated `RESEND_BASE_URL` config drives both transaction and subscription-worker email clients. Production HTTPS default, timeout/context, payload and idempotency remain; redirects are refused and plain HTTP requires literal loopback. Evidence: `internal/config/resend.go`, `pkg/email/endpoint_test.go`, [transport acceptance](../evidence/kel270-isolated-email-transport.md).
+
 **Implemented (KEL-221):** initial invoices include subscription/period metadata,
 but are distinguished from renewals by the existing transaction ID = enrollment ID
 invariant. Initial paid invoices now owe durable activation, and initial
