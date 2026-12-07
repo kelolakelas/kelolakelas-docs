@@ -1,5 +1,7 @@
 # Known gaps and risks
 
+**Implemented (KEL-244), bounded bootstrap only:** isolated all-Go startup/reset is now measured, not Rust application parity. Web/login/business seeds and mixed/all-Rust modes remain absent. Positive custom HTTP port override cycles are **not measured** by the installed fixed-port collector, although the adapter documents and wires overrides. Compose is topology documentation, not an approved host runner. See [bootstrap evidence](evidence/kel244-isolated-bootstrap.md).
+
 **Implemented (KEL-187), residual limitation:** direct app 200/404 responses now have app-owned baseline headers and report-only CSP (`next.config.ts`, `lib/security-headers.ts`; web PR #101, squash `afe2dcb636039b8faffd23834ed7c8d7b994ced0`). CSP enforcement, production HSTS, edge provisioning and external reporting remain out of scope. Production edge preservation is **Unknown**, not proven by local-stack checks. Inline scripts/styles and cross-origin chat can produce report-only console noise; no reporting endpoint is configured. See [ADR 0066](adr/0066-app-owned-security-headers.md).
 
 **KEL-129 boundary:** explicit private payment-link sharing is implemented, including write-boundary expiry and retry safety (ADR 0063). It still needs deployed academic `CHAT_SERVICE_URL` and matching internal credentials; `billing:read` is additionally required. Status is read before delivery, not held under a distributed billing/chat transaction. This is not automatic sending, invoice regeneration or proof of provider settlement.

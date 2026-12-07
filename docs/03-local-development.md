@@ -1,6 +1,8 @@
 # Local development
 
-This is a code-derived local-start guide, not a verified end-to-end procedure. Do not run migration/seed commands against an unknown database.
+The legacy host commands below remain a code-derived local-start guide, not a verified end-to-end procedure. Do not run migration/seed commands against an unknown database.
+
+**Implemented (KEL-244):** a separate sandbox-only all-Go bootstrap is now delivered in `kelolakelas-api-gateway-rust/ops/local/` at `50877281ad6adc0f219cac889d7e4c50be92a468`. Its audited collector independently verified two boot/reset/down cycles, readiness, original migrations, SQL/Redis reset and negative DB/provider controls. Never execute its launcher on the host or use its reference Compose topology as an isolation runner. See [bootstrap evidence and limitations](evidence/kel244-isolated-bootstrap.md). This is not Rust route parity or a web/login fixture.
 
 1. Provide isolated PostgreSQL databases for identity, academic, and billing; optionally Redis for gateway rate limiting/identity cache.
 2. Configure the shared `JWT_SECRET` consistently and set `INTERNAL_SERVICE_CREDENTIAL` consistently between academic and billing. See [environment variables](reference/environment-variables.md).
