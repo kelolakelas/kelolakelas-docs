@@ -4,6 +4,8 @@ The legacy host commands below remain a code-derived local-start guide, not a ve
 
 **Implemented (KEL-244):** a separate sandbox-only all-Go bootstrap is now delivered in `kelolakelas-api-gateway-rust/ops/local/` at `50877281ad6adc0f219cac889d7e4c50be92a468`. Its audited collector independently verified two boot/reset/down cycles, readiness, original migrations, SQL/Redis reset and negative DB/provider controls. Never execute its launcher on the host or use its reference Compose topology as an isolation runner. See [bootstrap evidence and limitations](evidence/kel244-isolated-bootstrap.md). This is not Rust route parity or a web/login fixture.
 
+**Implemented (KEL-247), measured corrective:** the same `ops/local/` tree at `9ec1e22342c1c01adbd701235619e13377bcac0a` replaces assertion-only observations with sealed measured evidence — the launcher prints input-only drivers, the audited collector executes them with reset-separated replays, and phase reports consume only the sealed receipt plus genuine comparator controls (56 captures: 14 scenarios x 2 cycles x before/after). See [measured harness evidence and limits](evidence/kel247-harness-inventory.md). Still no Rust business server peer or web/login fixture.
+
 1. Provide isolated PostgreSQL databases for identity, academic, and billing; optionally Redis for gateway rate limiting/identity cache.
 2. Configure the shared `JWT_SECRET` consistently and set `INTERNAL_SERVICE_CREDENTIAL` consistently between academic and billing. See [environment variables](reference/environment-variables.md).
 3. Start identity before academic (academic needs identity gRPC), billing before academic enrollment payment flows, then gateway and web.
