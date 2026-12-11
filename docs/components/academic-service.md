@@ -18,7 +18,9 @@
 
 **Implemented (KEL-40):** public `/ready` pings PostgreSQL and checks identity's standard gRPC health service using one shared one-second deadline. A required failure yields 503 with `database` or `identity_grpc` component detail; `/health` remains independent. Evidence: `cmd/server/{main,readiness,readiness_test}.go`; [PR #27](https://github.com/kelolakelas/kelolakelas-academic-service/pull/27), squash `18a382c58581a3039c647d8a980a3c68013ffc36`.
 
-> KEL-63 is historical: its Go 1.26.6 pin and scan result are superseded by KEL-177 below.
+**Implemented (KEL-272):** `go.mod` selects `toolchain go1.27.5` (superseding `go1.27.3`) while retaining `go 1.26.10`, and `go.mod`/`go.sum` update `golang.org/x/net` from `v0.60.0` to `v0.64.0` with related indirect module updates. `govulncheck` v1.8.0 reported seven reachable standard-library findings on the baseline and `No vulnerabilities found.` on the patched revision. No runtime source, API, schema, or CI workflow changed. Evidence: [PR #68](https://github.com/kelolakelas/kelolakelas-academic-service/pull/68), squash `b5b197a062971e165b73ff9163ca4483514251ac`.
+
+> KEL-63 and KEL-177 below record historical pins and scan results; for current academic pins and scan evidence, see KEL-272 above.
 
 **Implemented (KEL-177):** `go.mod` selects Go 1.26.9 and x/net v0.60.0 with required transitive x/* updates; pgx v5.9.2 becomes direct without version change. Runtime source and CI remain unchanged. Tidy followed by `git diff --exit-code go.mod go.sum`, formatting, vet, race tests, build and verbose `pkg/grpcclient` tests passed. `govulncheck ./...` exits 0, with no reachable/imported-package vulnerabilities; one uncalled module-only advisory remains. Evidence: [PR #48](https://github.com/kelolakelas/kelolakelas-academic-service/pull/48), squash `e07d7c2d26c419c51c3eac6137018456df66cd25`; PR gate and [main gate](https://github.com/kelolakelas/kelolakelas-academic-service/actions/runs/37900317783) passed.
 
@@ -144,7 +146,7 @@ Coverage follows same-class replacement ancestors: a reschedule after a reminder
 
 ## Checkout timeout budget (KEL-216, pending delivery)
 
-Issue revision `b4ea35c` bounds the billing client at 40 seconds and requires HTTP write/shutdown durations above it; default shutdown is 45 seconds, while write remains 60. Caller cancellation still shortens the wait. This supports the coordinated provider30/gateway50 profile without equal nested deadlines. Go minimum/toolchain patches are 1.26.10/1.27.3 for the required vulnerability gate. No route, schema, price or invoice policy changes. See [ADR 0075](../adr/0075-checkout-timeout-budget.md) and [actual acceptance limits](../evidence/2026-10-24-kel-216.md); NQ sandbox HTTP 500 currently blocks completion.
+Issue revision `b4ea35c` bounds the billing client at 40 seconds and requires HTTP write/shutdown durations above it; default shutdown is 45 seconds, while write remains 60. Caller cancellation still shortens the wait. This supports the coordinated provider30/gateway50 profile without equal nested deadlines. That revision selected Go minimum/toolchain 1.26.10/1.27.3 for the required vulnerability gate; KEL-272 supersedes the toolchain pin with `go1.27.5`. No route, schema, price or invoice policy changes. See [ADR 0075](../adr/0075-checkout-timeout-budget.md) and [actual acceptance limits](../evidence/2026-10-24-kel-216.md); NQ sandbox HTTP 500 currently blocks completion.
 
 
 **Implemented (KEL-226):** transactional private-request capture, versioned event/outbox and invoice-aware retry worker. See [ADR0082](../adr/0082-durable-private-request-chat-events.md) and [acceptance evidence](../evidence/kel226-private-request-chat.md).
