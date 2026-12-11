@@ -1,5 +1,9 @@
 # Chat service
 
+**Implemented (KEL-271):** `go.mod` selects Go `1.26.12` and `golang.org/x/net v0.64.0`. Only `go.mod` and `go.sum` changed. `govulncheck ./...` exits 0 with no reachable findings; the PR and post-merge `gate` passed. Evidence: [PR #10](https://github.com/kelolakelas/kelolakelas-chat-service/pull/10), squash `2ddc1be448accd14353ec82a534e4eab6d2faa03`.
+
+> The earlier Go and x/net pins and scan results below are historical (Go `1.26.11` and x/net `v0.60.0` are superseded). The earlier WebSocket fix was not reverted.
+
 **Implemented (KEL-129):** internal private payment-link delivery creates/reuses the existing request conversation and inserts one system message per request/transaction. Frozen participant checks and PostgreSQL wall-clock expiry checks execute under the conversation lock; expired retries fail closed. Existing inbox visibility and WebSocket fan-out are reused, without a separate UI. See [ADR 0063](../adr/0063-private-payment-link-chat.md); `internal/chat/payment_link.go`, `internal/postgres/payment_link.go`, PR #6 squash `4a3f9d6b6bdf12ec21cfdb390127ee24e025c807`.
 
 **Implemented (KEL-269):** `go.mod` selects Go 1.26.11 and `github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4`, closing GO-2026-6859 (stdlib) and GO-2026-6278 (websocket). Runtime source and CI are unchanged. Tidy/diff, formatting, vet, race tests (six packages) and build passed; `govulncheck ./...` exits 0 with no reachable vulnerabilities (uncalled module-only findings remain informational). Evidence: [PR #9](https://github.com/kelolakelas/kelolakelas-chat-service/pull/9), squash `e49402e722c3bcd8b9ef484c7a3f23d6734d3c64`; PR gate and post-merge gate passed.

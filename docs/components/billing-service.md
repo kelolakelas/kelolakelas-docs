@@ -39,7 +39,9 @@ sandbox settlement, Academic activation and parent/tenant refresh pass. See
 
 See [ADR 0043](../adr/0043-gateway-graceful-shutdown-and-billing-server-timeouts.md). Evidence: `cmd/server/{main,server,server_test}.go` (`TestSlowHeaderClientIsDisconnectedAfterReadHeaderTimeout`), `internal/config/{config,server_timeouts_test}.go` (`applyServerTimeouts`, `LongestRequestOutboundTimeout`), `pkg/academic/client.go` (`RequestTimeout`), `.env.example`; [PR #23](https://github.com/kelolakelas/kelolakelas-billing-service/pull/23), squash `6ac91c3d7981bc0015ee46320ce93e7a74619d3e`.
 
-> KEL-177 is historical: its Go 1.26.9 pin and scan result are superseded by KEL-269 below.
+**Implemented (KEL-271):** `go.mod` selects Go `1.26.12` and `golang.org/x/net v0.64.0`. Only `go.mod` and `go.sum` changed. `govulncheck ./...` exits 0 with no reachable findings; the PR and post-merge `gate` passed. Evidence: [PR #44](https://github.com/kelolakelas/kelolakelas-billing-service/pull/44), squash `147226cd1640d2baa21eb80302303cbdb48e3232`.
+
+> The earlier Go and x/net pins and scan results below are historical (Go `1.26.11` and x/net `v0.60.0` are superseded).
 
 **Implemented (KEL-269):** `go.mod` selects Go 1.26.11, closing GO-2026-6859 (stdlib). No runtime source or CI changes. Tidy/diff, formatting, vet, race tests and build passed. `govulncheck ./...` exits 0 with no reachable vulnerabilities (uncalled module-only findings remain informational). Evidence: [PR #42](https://github.com/kelolakelas/kelolakelas-billing-service/pull/42), squash `f524d29ad49467df4dec4b123640d2a4628a8695`; PR gate and post-merge gate passed.
 
