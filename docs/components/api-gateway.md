@@ -1,5 +1,7 @@
 # API gateway (`kelolakelas-api-gateway`)
 
+**Rust port, leaf only (KEL-245):** `kelolakelas-api-gateway-rust` `a6f804a61dee93b24c908b926c5f15b613c5ed10` ([PR #8](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/8)) has a `kel-gateway` binary that reproduces this gateway's config validation, `/health`, `/ready`, Swagger UI and service Swagger proxies, bind-error exit and SIGTERM drain, with collector-measured Go parity. It is not deployed. Every other route described on this page is still served only by the Go gateway. See [leaf evidence](../evidence/kel245-rust-gateway-leaf.md).
+
 **Implemented (KEL-188):** the protected group proxies `PATCH /api/v1/categories/:id` to academic-service, so tenant category renames flow through gateway JWT auth like the other category routes. Evidence: gateway PR #43, squash `2f69ab40e022cf583924691796fd5497e83f9252`.
 
 **Implemented:** Gin service on `:8000` by default. It registers request correlation, structured access logging, recovery, restrictive origin matching CORS, Redis-backed rate limiting, health, local Swagger shell, service Swagger proxies, public routes, and a JWT-protected route group. Evidence: `cmd/server/main.go`, `internal/delivery/http/router.go:26-35`.
