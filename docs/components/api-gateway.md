@@ -4,7 +4,9 @@
 
 **Implemented:** Gin service on `:8000` by default. It registers request correlation, structured access logging, recovery, restrictive origin matching CORS, Redis-backed rate limiting, health, local Swagger shell, service Swagger proxies, public routes, and a JWT-protected route group. Evidence: `cmd/server/main.go`, `internal/delivery/http/router.go:26-35`.
 
-> KEL-177 is historical: its Go 1.26.9 pin and scan result are superseded by KEL-269 below.
+**Implemented (KEL-271):** `go.mod` selects Go `1.26.12` and `golang.org/x/net v0.64.0`. Only `go.mod` and `go.sum` changed. `govulncheck ./...` exits 0 with no reachable findings; the PR and post-merge `gate` passed. Evidence: [PR #51](https://github.com/kelolakelas/kelolakelas-api-gateway/pull/51), squash `656b584193615cbe175dabc6ed96e6c20565e638`.
+
+> The earlier Go and x/net pins and scan results below are historical (Go `1.26.11` and x/net `v0.60.0` are superseded). The earlier WebSocket fix was not reverted.
 
 **Implemented (KEL-269):** `go.mod` now selects Go 1.26.11 and `github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4`, closing GO-2026-6859 (stdlib) and GO-2026-6278 (websocket). No runtime source or workflow changed. Local tidy/diff, formatting, vet, race tests and build passed; `govulncheck ./...` exits 0 with no reachable vulnerabilities (uncalled module-only findings remain informational). Evidence: [PR #50](https://github.com/kelolakelas/kelolakelas-api-gateway/pull/50), squash `eb446bfebd97b1d1f37b790df1806c5242c86823`; PR gate and post-merge gate passed.
 

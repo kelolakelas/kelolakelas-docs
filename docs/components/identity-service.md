@@ -20,7 +20,9 @@
 
 **Implemented (KEL-40):** `/ready` pings PostgreSQL with a one-second deadline and reports 503 with `database: unavailable` on failure; Redis is optional and reports `degraded` without changing successful readiness to an error. `/health` stays independent, and identity registers the standard gRPC health service used by academic readiness. Evidence: `cmd/server/{main,readiness,readiness_test}.go`, `pkg/database/db.go`; [PR #28](https://github.com/kelolakelas/kelolakelas-identity-service/pull/28), squash `fb10203ea340c4efbe903b6e839cd2ec65db3e9e`.
 
-> KEL-177 is historical: its Go 1.26.9 pin and scan result are superseded by KEL-269 below.
+**Implemented (KEL-271):** `go.mod` selects Go `1.26.12` and `golang.org/x/net v0.64.0`. Only `go.mod` and `go.sum` changed. `govulncheck ./...` exits 0 with no reachable findings; the PR and post-merge `gate` passed. Evidence: [PR #53](https://github.com/kelolakelas/kelolakelas-identity-service/pull/53), squash `b38991a1c95295262061973f97867901958c135c`.
+
+> The earlier Go and x/net pins and scan results below are historical (Go `1.26.11` and x/net `v0.60.0` are superseded).
 
 **Implemented (KEL-269):** `go.mod` selects Go 1.26.11, closing GO-2026-6859 (stdlib). No runtime source or CI changes. Tidy/diff, formatting, vet, race tests, build and verbose `internal/delivery/grpc` tests passed. `govulncheck ./...` exits 0 with no reachable vulnerabilities (uncalled module-only findings remain informational). Evidence: [PR #51](https://github.com/kelolakelas/kelolakelas-identity-service/pull/51), squash `dccfb0cc421a5246b187d45846ecfaf0888dfa42`; PR gate and post-merge gate passed.
 
