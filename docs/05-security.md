@@ -42,6 +42,7 @@ flowchart LR
   B -->|ticket query, no gateway JWT| GW[Gateway chat WS forward]
   GW -->|explicit Origin check, no deadline| C[Chat WS upgrade]
   G -->|signed JWT, internal HTTP session check| IHTTP[Identity session boundary / PostgreSQL]
+  GR[Gateway Rust local parity only] -->|signed JWT, internal HTTP session check| IHTTP
   G --> S[Service JWT verification]
   W -->|tenant or platform caller Bearer, never service credential| G
   G -->|platform queue; identity live admin check| IHTTP
