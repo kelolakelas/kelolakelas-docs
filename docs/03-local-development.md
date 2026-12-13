@@ -12,6 +12,8 @@ The legacy host commands below remain a code-derived local-start guide, not a ve
 
 **Implemented (KEL-248), Gateway auth middleware leaf:** `kel-gateway` also mounts representative `/api/v1` routes for local parity. The input-only `leaf-inputs` launcher operation declares 11 middleware IDs; the trusted collector builds and compares the gateways in a no-egress sandbox against independently reset fresh and migrated legacy fixtures. Do not run the launcher on the host. Full proxy routing and production deployment are out of scope. See [auth middleware evidence](evidence/kel248-rust-gateway-auth.md).
 
+**Implemented (KEL-251), Gateway WebSocket relay and cutover:** `leaf-inputs` also declares 16 WebSocket/cutover contracts. The trusted collector compares ticket issue/replay/expiry, upgrade, Origin, frames, close, cancellation, backpressure and drain, then switches one listener Go → Rust → Go. A local browser smoke ran the same switch with the parent chat page. See [WebSocket/cutover evidence](evidence/kel251-rust-gateway-websocket-cutover.md). Local only; no deployment.
+
 **Implemented (KEL-250), Gateway HTTP proxy leaf:** `leaf-inputs` declares 15 proxy contracts. The trusted collector launches separate Go/Rust gateways on separately reset fresh and migrated legacy fixtures and observes raw HTTP through its local Go peer, PostgreSQL, Redis, and the isolated sink. The launcher remains sandbox-only; use the collector as described in [proxy evidence](evidence/kel250-rust-gateway-proxy.md). This is not a complete Rust stack or a live provider check.
 
 1. Provide isolated PostgreSQL databases for identity, academic, and billing; optionally Redis for gateway rate limiting/identity cache.
