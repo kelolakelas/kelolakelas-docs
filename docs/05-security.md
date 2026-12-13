@@ -43,6 +43,8 @@ flowchart LR
   GW -->|explicit Origin check, no deadline| C[Chat WS upgrade]
   G -->|signed JWT, internal HTTP session check| IHTTP[Identity session boundary / PostgreSQL]
   GR[Gateway Rust local parity only] -->|signed JWT, internal HTTP session check| IHTTP
+  GR -->|selected guarded HTTP routes| S
+  GR -->|unchanged callback bytes| BCB[Billing public callback verification]
   G --> S[Service JWT verification]
   W -->|tenant or platform caller Bearer, never service credential| G
   G -->|platform queue; identity live admin check| IHTTP
