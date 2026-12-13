@@ -1,5 +1,7 @@
 # Environment-variable inventory
 
+**Implemented (KEL-250), Gateway Rust local HTTP proxy:** the streaming transport uses the existing `IDENTITY_SERVICE_URL`, `ACADEMIC_SERVICE_URL`, `BILLING_SERVICE_URL`, `PROXY_MAX_BODY_BYTES` (default 1 MiB), and `PROXY_UPSTREAM_TIMEOUT_SECONDS` (default 30). The exchange deadline covers response streaming as well as waiting for headers; only the pre-header timeout returns the `504` envelope. No new keys, fixture-only runtime flags, or deployment overrides are introduced. See [proxy evidence](../evidence/kel250-rust-gateway-proxy.md).
+
 **Implemented (KEL-270):** Identity and Billing load optional `RESEND_BASE_URL`, default `https://api.resend.com/`. Trusted operator origin only: HTTPS with normal certificate verification, or HTTP literal loopback IP for dummy isolated fixtures. Credentials, query, fragment, non-root paths, invalid ports and redirects are rejected. Static Identity configuration catalog is unchanged; deployment config is authoritative. [Validation and evidence](../evidence/kel270-isolated-email-transport.md).
 
 **Implemented (KEL-248), Gateway Rust auth leaf only:** the local binary uses the existing Gateway keys `JWT_SECRET`, `APP_URL`, `IDENTITY_SERVICE_URL`, `TRUSTED_PROXY_CIDRS` / `TRUSTED_CLIENT_IP_HEADER`, `REDIS_*` and `RATE_LIMIT_*` for JWT, CORS, Identity session validation, trusted client IP and Redis fixed-window limiting. No new environment keys are introduced. See Gateway Rust `src/gateway_config.rs` and [auth middleware evidence](../evidence/kel248-rust-gateway-auth.md).

@@ -12,6 +12,8 @@ The legacy host commands below remain a code-derived local-start guide, not a ve
 
 **Implemented (KEL-248), Gateway auth middleware leaf:** `kel-gateway` also mounts representative `/api/v1` routes for local parity. The input-only `leaf-inputs` launcher operation declares 11 middleware IDs; the trusted collector builds and compares the gateways in a no-egress sandbox against independently reset fresh and migrated legacy fixtures. Do not run the launcher on the host. Full proxy routing and production deployment are out of scope. See [auth middleware evidence](evidence/kel248-rust-gateway-auth.md).
 
+**Implemented (KEL-250), Gateway HTTP proxy leaf:** `leaf-inputs` declares 15 proxy contracts. The trusted collector launches separate Go/Rust gateways on separately reset fresh and migrated legacy fixtures and observes raw HTTP through its local Go peer, PostgreSQL, Redis, and the isolated sink. The launcher remains sandbox-only; use the collector as described in [proxy evidence](evidence/kel250-rust-gateway-proxy.md). This is not a complete Rust stack or a live provider check.
+
 1. Provide isolated PostgreSQL databases for identity, academic, and billing; optionally Redis for gateway rate limiting/identity cache.
 2. Configure the shared `JWT_SECRET` consistently and set `INTERNAL_SERVICE_CREDENTIAL` consistently between academic and billing. See [environment variables](reference/environment-variables.md).
 3. Start identity before academic (academic needs identity gRPC), billing before academic enrollment payment flows, then gateway and web.
