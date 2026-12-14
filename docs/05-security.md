@@ -49,6 +49,7 @@ flowchart LR
   W -->|tenant or platform caller Bearer, never service credential| G
   G -->|platform queue; identity live admin check| IHTTP
   A[Academic] -->|static internal credential| BL[Billing internal API]
+  AR[Academic Rust local parity only] -->|internal credential, scoped invoice lookup| BL
   A -->|static internal credential: private payment-link delivery, KEL-129| C
   A -->|caller Bearer: current invoice read, billing:read| BL[Billing API]
   A -->|unauthenticated/plaintext gRPC: active-membership verdict, fail-closed (KEL-135)| I
