@@ -21,4 +21,4 @@
 
 ## Limits
 
-Local parity only: no production deployment or upstream switch. Enrollment checkout/lifecycle, reschedule and attendance writes, other deferred write contracts and all Rust workers stay in Go.
+Local parity only: no production deployment or upstream switch. At this slice's delivery, enrollment checkout/lifecycle, reschedule and attendance writes, other deferred write contracts and all Rust workers stayed in Go. Later [session writes](kel264-rust-academic-session-writes.md) and [enrollment writes](kel263-rust-academic-enrollment-writes.md) narrow the local write parity gap; Go remains deployed.

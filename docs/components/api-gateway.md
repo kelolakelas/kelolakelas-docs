@@ -1,5 +1,7 @@
 # API gateway (`kelolakelas-api-gateway`)
 
+**Implemented (KEL-263), Academic enrollment write inventory:** Gateway Rust `45bf63e4880571361326e1116235ec2b360cd5e4` ([PR #16](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/16)) adds `academicInternalWriteContracts` to `ops/local/inventory.{py,json}` for the five credential-only Academic enrollment lifecycle endpoints. The 13 Gateway-facing contracts were already in the pinned manifest; these five internal routes are not Gateway-mounted. No routing or middleware change. See [enrollment write evidence](../evidence/kel263-rust-academic-enrollment-writes.md).
+
 **Rust port, local leaves only:** `kel-gateway` reproduces config validation, `/health`, `/ready`, Swagger UI and service Swagger proxies, bind-error exit and SIGTERM drain. See [HTTP/lifecycle leaf evidence](../evidence/kel245-rust-gateway-leaf.md).
 
 **Implemented (KEL-248):** Gateway Rust `eea3987a5b4e7b927fbb13f71b917fbc0481ebec` ([PR #9](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/9)) adds JWT and Identity session validation, platform and tenant guards, trusted client-IP handling, context-header stripping, Request-ID/CORS/Redis limiting, and access-log sanitization on representative API routes. Internal session checking is an outbound Identity call, not a public Gateway endpoint. See [auth middleware evidence](../evidence/kel248-rust-gateway-auth.md).
