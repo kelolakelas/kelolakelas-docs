@@ -21,4 +21,4 @@
 
 ## Limits
 
-Local parity only: no production deployment or upstream switch, and Go remains the deployed implementation. The Academic session generation and reminder workers, the parent-notification outbox worker, enrollment checkout/lifecycle and the remaining deferred write contracts stay in Go.
+Local parity only: no production deployment or upstream switch, and Go remains the deployed implementation. At this slice's delivery, the Academic session generation and reminder workers, the parent-notification outbox worker, enrollment checkout/lifecycle and the remaining deferred write contracts stayed in Go. The subsequent [enrollment write slice](kel263-rust-academic-enrollment-writes.md) narrows the checkout/lifecycle parity gap locally; workers and deployment remain deferred.
