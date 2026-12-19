@@ -1,0 +1,22 @@
+# KEL-267: Academic Rust generation, WIB reminders and outbox workers
+
+[Academic Rust PR #10](https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/10) merged as `594d553986cd48c16a3c8544b5535d4d992fdf90` (measured head `b09c56747ec7382fc316d315a96228fc010ebd70`). [Gateway Rust PR #17](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/17) merged as `fb44f7d31018731dfd1c446c1593cb960dd6add4` (measured head `0f9daff82cdc3700f6a0968cfc98d11947ed12ff`). Both squash trees match their measured heads. The Go Academic oracle is pinned to `b5b197a062971e165b73ff9163ca4483514251ac`.
+
+## What changed
+
+- `src/workers.rs` starts four independent immediate/ticker loops with Go-compatible flags and validation. Generation in `src/session_workers.rs` locks each eligible schedule and atomically inserts sessions and advances its watermark, preserving the rolling horizon and duplicate protection.
+- WIB reminder capture uses a local-date window, eligible recipient snapshot, deterministic event IDs, and one transaction for the marker and Chat/email outbox intents.
+- `src/outbox_workers.rs` delivers parent notification Chat/email and private-request Chat events with token-fenced claims (60s and 90s leases respectively), retry/backoff and stable deduplication keys. Private-request event ordering and decision/invoice gating are preserved. Email keys expire according to the Go retry window. Failed-event requeue is credential-only; invalid or nil event IDs return 400, unknown/non-failed events return 404, success returns the event ID. Existing diagnostics remain available.
+- `ops/local/launcher` declares five contracts. Gateway `ops/local/inventory.{py,json}` adds `academicWorkerContracts` without changing routing. No new schema migration.
+
+## Validation
+
+- Run 160 committed-head plan `508d5b7efa4f1970ccf4bad4bde6b1df91fbad12e587ac74eeeac21bdc81444b`, capture `leaf-parity-live-a937a7cb70994f53b13c459f2ffaf8e4`: 10/10 contract ledger rows PASS (5 IDs x fresh/migrated legacy), 11/11 typed execution-evidence cases PASS, domainProof true. Two independent sandboxes exercised 62 cases per fixture per arm (1702.71s, clean teardown). Raw SQL state, HTTP diagnostics and downstream sink journals cover normal execution, replay, retry, disabled workers, tenant isolation, owner transfer in both directions, crash reclamation, concurrent workers, horizon/window boundaries, exhaustion, expired keys and requeue races. Concurrent outcomes are checked against sealed Go variance. Duplicate-effect, missing-case and missing-owner negative controls were rejected. An earlier land collection passed raw comparisons but failed source-drift admission due to generated Python bytecode; after removing those files the committed-head collection passed unmodified gates.
+- Independent merge validation reached READY for Academic generation `893e636a2c494ee5a19940115781c378` (1732.52s) and Gateway generation `84640b4a746f410984113d36b8587117` (1734.19s); 26/26 cleanup entries absent for each. Both were consumed by their successful gated squash merges.
+- Supporting real-stack browser smoke `kel_e2e_stack.py academic-cutover 267 --run 160`, stack `e814d68274414bb38eb9fb2f7c6c005e`: 9/9 checks true, Go → Rust → Go on one stack with DB and sink comparisons. Transfer stops the inactive worker owner; outstanding leases are reclaimable. No live provider egress.
+- Local cargo fmt, Clippy (`-D warnings`), check, test and build passed on both repositories (49 Academic tests, 44 Gateway tests); 15 Gateway Python harness tests passed. No separate review session ran (owner decision); land self-checked implementation and evidence against the pinned Go code.
+- Required PR `gate` and `gate-macos` passed on both measured heads. Both also passed on the resulting squash commits: [Academic main CI](https://github.com/kelolakelas/kelolakelas-academic-service-rust/actions/runs/50495827640) and [Gateway main CI](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/actions/runs/50498977646).
+
+## Limits
+
+Local worker parity only. Go remains deployed; no production upstream switch, aggregate cutover, real provider delivery or production load claim. Keep one active worker owner during transfer, using the independent flags; the local differential proof is not authorization to enable Rust workers alongside deployed Go workers. Aggregate coverage and cutover remain separate work (KEL-240).
