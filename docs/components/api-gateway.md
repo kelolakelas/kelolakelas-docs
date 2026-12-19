@@ -1,5 +1,7 @@
 # API gateway (`kelolakelas-api-gateway`)
 
+**Implemented (KEL-267), Academic worker inventory:** Gateway Rust `fb44f7d31018731dfd1c446c1593cb960dd6add4` ([PR #17](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/17)) declares four worker families and failed-event requeue as five `academicWorkerContracts` rows in `ops/local/inventory.{py,json}`. These are parity inventory metadata, not Gateway-mounted routes or Gateway workers. See [worker evidence](../evidence/kel267-rust-academic-workers.md).
+
 **Implemented (KEL-263), Academic enrollment write inventory:** Gateway Rust `45bf63e4880571361326e1116235ec2b360cd5e4` ([PR #16](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/16)) adds `academicInternalWriteContracts` to `ops/local/inventory.{py,json}` for the five credential-only Academic enrollment lifecycle endpoints. The 13 Gateway-facing contracts were already in the pinned manifest; these five internal routes are not Gateway-mounted. No routing or middleware change. See [enrollment write evidence](../evidence/kel263-rust-academic-enrollment-writes.md).
 
 **Rust port, local leaves only:** `kel-gateway` reproduces config validation, `/health`, `/ready`, Swagger UI and service Swagger proxies, bind-error exit and SIGTERM drain. See [HTTP/lifecycle leaf evidence](../evidence/kel245-rust-gateway-leaf.md).
