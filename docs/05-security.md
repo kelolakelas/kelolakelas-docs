@@ -56,6 +56,8 @@ flowchart LR
   BL -->|static internal credential| A
   C[Chat JWT verification] -->|static internal credential; context at creation| A
   C -->|unauthenticated/plaintext gRPC: permission, tenant name| I
+  CR[Chat Rust local JWT boundary] -->|fixture-private gRPC: live membership, permission, tenant name| I
+  CR -->|internal credential: scoped creation context| A
   P[Duitku] -->|HMAC payload| BL
   A -->|unauthenticated/plaintext gRPC: tenant, permission, catalog policy| I[Identity gRPC]
   BL -->|unauthenticated/plaintext gRPC in code: permission, fee policy, platform-admin verdict (KEL-144)| I

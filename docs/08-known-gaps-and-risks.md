@@ -1,5 +1,7 @@
 # Known gaps and risks
 
+**Implemented (KEL-246), Chat REST local parity only:** six scoped REST contracts now have measured fresh/legacy parity and cross-runtime retry on the Go-owned database. Chat ticket/WS, internal notification/payment/lifecycle writes, aggregate handoff/rollback and deployment remain open. Do not replace deployed Go Chat with this REST-only binary; the fixture proves only the assigned routes. [Evidence](evidence/kel246-rust-chat-rest.md).
+
 **Implemented (KEL-244), bounded bootstrap only:** isolated all-Go startup/reset is now measured, not Rust application parity. Web/login/business seeds and mixed/all-Rust modes remain absent. Positive custom HTTP port override cycles are **not measured** by the installed fixed-port collector, although the adapter documents and wires overrides. Compose is topology documentation, not an approved host runner. See [bootstrap evidence](evidence/kel244-isolated-bootstrap.md).
 
 **Implemented (KEL-247), measured corrective:** the same `ops/local/` tree no longer supplies its own observations — the launcher prints input-only drivers, the audited collector executes them with reset-separated replays (56 captures: 14 scenarios x 2 cycles x before/after), and phase reports consume only the sealed receipt plus genuine comparator controls. The PR #4 assertion-only surface is superseded, not replayed. Still no Rust business server peer, live provider sink, or controllable clock. See [measured harness evidence](evidence/kel247-harness-inventory.md).
