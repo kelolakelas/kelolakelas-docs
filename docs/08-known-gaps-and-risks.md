@@ -1,6 +1,8 @@
 # Known gaps and risks
 
-**Implemented (KEL-246), Chat REST local parity only:** six scoped REST contracts now have measured fresh/legacy parity and cross-runtime retry on the Go-owned database. Chat ticket/WS, internal notification/payment/lifecycle writes, aggregate handoff/rollback and deployment remain open. Do not replace deployed Go Chat with this REST-only binary; the fixture proves only the assigned routes. [Evidence](evidence/kel246-rust-chat-rest.md).
+**Implemented (KEL-253), Chat internal writes local parity only:** the three credential-only Chat POST routes (notifications, schedule-request payment links, private-request lifecycle events) now have measured fresh/legacy Go parity on the Go-owned database. Chat ticket/WS, public REST, aggregate handoff/rollback and deployment remain open; do not replace deployed Go Chat with this leaf. The `chatInternalContracts` Gateway inventory rows are metadata only and never gateway-mounted. [Evidence](evidence/kel253-chat-internal-writes.md).
+
+**Implemented (KEL-246), Chat REST local parity only:** six scoped REST contracts now have measured fresh/legacy parity and cross-runtime retry on the Go-owned database. Chat ticket/WS, aggregate handoff/rollback and deployment remain open (the three internal writes are covered by KEL-253 above). Do not replace deployed Go Chat with this REST-only binary; the fixture proves only the assigned routes. [Evidence](evidence/kel246-rust-chat-rest.md).
 
 **Implemented (KEL-244), bounded bootstrap only:** isolated all-Go startup/reset is now measured, not Rust application parity. Web/login/business seeds and mixed/all-Rust modes remain absent. Positive custom HTTP port override cycles are **not measured** by the installed fixed-port collector, although the adapter documents and wires overrides. Compose is topology documentation, not an approved host runner. See [bootstrap evidence](evidence/kel244-isolated-bootstrap.md).
 
