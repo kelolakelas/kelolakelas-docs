@@ -1,5 +1,7 @@
 # Chat service
 
+**Implemented (KEL-246), Rust local REST leaf:** `kelolakelas-chat-service-rust` now builds `chat-server` (Axum/SQLx, `src/main.rs`). Six routes are mounted: GET/POST conversations, GET conversation detail, GET/POST messages, POST read; `/health` supports the fixture; database connectivity is checked before listening. JWT claims—not context headers—determine actor scope; `src/service.rs` uses live Go Identity membership and permissions and Go Academic creation context (`src/peers.rs`). `src/store.rs` scopes list before pagination, preserves nullable system senders and omitted last-message fields, and uses the existing unique message key in a transaction. First creation/replay returns 201/200; message replay returns 201 with the original DTO. No Rust migration is run; the existing Go migrations own the schema. Internal writes and ticket/WS routes are not implemented in this leaf; the Go service and web remain unchanged. [Local parity evidence](../evidence/kel246-rust-chat-rest.md).
+
 **Implemented (KEL-271):** `go.mod` selects Go `1.26.12` and `golang.org/x/net v0.64.0`. Only `go.mod` and `go.sum` changed. `govulncheck ./...` exits 0 with no reachable findings; the PR and post-merge `gate` passed. Evidence: [PR #10](https://github.com/kelolakelas/kelolakelas-chat-service/pull/10), squash `2ddc1be448accd14353ec82a534e4eab6d2faa03`.
 
 > The earlier Go and x/net pins and scan results below are historical (Go `1.26.11` and x/net `v0.60.0` are superseded). The earlier WebSocket fix was not reverted.
