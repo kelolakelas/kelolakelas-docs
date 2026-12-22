@@ -28,7 +28,9 @@ The failed run did not save the failing case, so this cause rests on the reprodu
 
 On the Gateway merge commit, `gate` failed in `sigterm_stops_accepting_and_finishes_live_readiness` (`tests/gateway_live.rs:659`), and `gate-macos` was cancelled after 15 minutes without a runner. Both passed when rerun once on the same commit. The merge changed only `ops/local/inventory.{json,py}`.
 
-The test allows 500 ms for the closed port to refuse connections. The likely cause is that Linux can drop a connection attempt made while a listener is closing, and the client retries only after about 1 second. The same test failure appeared locally in 1 of 1,020 runs under parallel load. A plain socket script without Gateway code saw 17 such delays of about 1 second in 20,000 closes, with 17 SYN retransmissions. The test is unchanged, so this failure can happen again.
+The test allows 500 ms for the closed port to refuse connections. The likely cause is that Linux can drop a connection attempt made while a listener is closing, and the client retries only after about 1 second. The same test failure appeared locally in 1 of 1,020 runs under parallel load. A plain socket script without Gateway code saw 17 such delays of about 1 second in 20,000 closes, with 17 SYN retransmissions.
+
+Gateway Rust PR #21 bounds each connect attempt to 50 ms and opens a fresh connection, so one dropped attempt no longer consumes the 500 ms bound; only a connection error ends the loop. Under 24-copy local load it failed 1 time in 10,000 runs against 4 in 10,000 unchanged; that one run kept accepting for the whole 500 ms (oversubscribed host), and an instrumented copy saw a timed-out attempt then a refusal a few ms later and passed.
 
 ## Limits
 
