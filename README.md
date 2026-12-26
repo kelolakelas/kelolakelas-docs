@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Implemented locally (KEL-278 and KEL-261):** Identity Rust serves seven tenant RPCs. Billing Rust serves scoped account, voucher, withdrawal and diagnostic reads. [Local parity evidence](docs/evidence/kel278-kel261-rpc-and-operator-reads.md).
+
 **Implemented locally (KEL-243 and KEL-256):** Identity Rust serves dual-listener health and readiness with bounded drain. Billing Rust serves scoped transaction, summary, CSV, wallet and ledger reads. [Local parity evidence](docs/evidence/kel243-kel256-runtime-and-finance.md).
 
 **Implemented (KEL-273), local parity only:** Rust Chat enforces the four Go `net/http` listener timeouts (5/30/60/120 s, invalid values fall back) on real connections and decodes public REST bodies like Go `handler.go:124-136` (8192-byte prefix, case-insensitive names, duplicate keys, unknown field and second object rejected). Upgraded WebSockets are not cut. Go remains the deployed owner; PostgreSQL TLS limitation recorded. [Evidence](docs/evidence/kel273-chat-http-timeouts.md).

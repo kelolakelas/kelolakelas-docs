@@ -1,5 +1,9 @@
 # Environment-variable inventory
 
+**Identity Rust (KEL-278, local):** `PERMISSION_REQUIRE_TENANT_ID` defaults to false. When enabled, the permission RPC requires a tenant for every call. Member-scoped calls always require a tenant.
+
+**Billing Rust (KEL-261, local):** `INTERNAL_SERVICE_CREDENTIAL` guards both diagnostic GETs. An empty credential denies access. [Local parity evidence](../evidence/kel278-kel261-rpc-and-operator-reads.md).
+
 **Identity Rust (KEL-243, local):** `identity-server` reads `PORT` (8080), `JWT_SECRET`, `PLATFORM_FACTOR_KEY`, `RESEND_BASE_URL`, PostgreSQL and Redis settings and the five existing `SERVER_*_TIMEOUT_SECONDS` keys. gRPC listens on 50051.
 
 **Billing Rust (KEL-256, local):** `billing-server` reads `PORT` (8082), `JWT_SECRET`, `DATABASE_URL` or `DB_*`, `IDENTITY_GRPC_HOST` (localhost:50051) and `IDENTITY_PERMISSION_TIMEOUT_MS` (3000). [Local fixture](../evidence/kel243-kel256-runtime-and-finance.md).
