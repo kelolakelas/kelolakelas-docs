@@ -1,5 +1,9 @@
 # Environment-variable inventory
 
+**Identity Rust (KEL-252, local):** `LOGIN_FAILURE_THRESHOLD` (5), `LOGIN_LOCKOUT_MINUTES` (15) and `PASSWORD_RESET_TTL_MINUTES` (60) control login and reset. `APP_URL`, `RESEND_BASE_URL`, `RESEND_API_KEY` and `RESEND_FROM_EMAIL` configure reset delivery.
+
+**Billing Rust (KEL-260, local):** `BILLING_INVOICE_ENABLED=true` enables writable sessions and four credential-only POSTs. The default is false. The profile uses `DUITKU_API_BASE_URL`, `DUITKU_API_KEY`, `DUITKU_MERCHANT_CODE`, `DUITKU_CALLBACK_URL`, `DUITKU_RETURN_URL`, `DUITKU_HTTP_TIMEOUT_SECONDS` (10), `TRANSACTION_CLAIM_TIMEOUT_MINUTES` (10), `SUBSCRIPTION_PAYMENT_EXPIRY_PERIOD_DAYS` (14) and the Resend settings. [Local fixture](../evidence/kel252-kel260-auth-and-invoices.md).
+
 **Identity Rust (KEL-278, local):** `PERMISSION_REQUIRE_TENANT_ID` defaults to false. When enabled, the permission RPC requires a tenant for every call. Member-scoped calls always require a tenant.
 
 **Billing Rust (KEL-261, local):** `INTERNAL_SERVICE_CREDENTIAL` guards both diagnostic GETs. An empty credential denies access. [Local parity evidence](../evidence/kel278-kel261-rpc-and-operator-reads.md).

@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Implemented locally (KEL-252 and KEL-260):** Identity Rust serves login, sessions, password reset and platform TOTP. Billing Rust adds an opt-in internal invoice profile with voucher preview and scoped proof. [Local parity evidence](docs/evidence/kel252-kel260-auth-and-invoices.md).
+
 **Implemented locally (KEL-278 and KEL-261):** Identity Rust serves seven tenant RPCs. Billing Rust serves scoped account, voucher, withdrawal and diagnostic reads. [Local parity evidence](docs/evidence/kel278-kel261-rpc-and-operator-reads.md).
 
 **Implemented locally (KEL-243 and KEL-256):** Identity Rust serves dual-listener health and readiness with bounded drain. Billing Rust serves scoped transaction, summary, CSV, wallet and ledger reads. [Local parity evidence](docs/evidence/kel243-kel256-runtime-and-finance.md).
