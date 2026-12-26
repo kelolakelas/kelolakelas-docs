@@ -1,5 +1,9 @@
 # Environment-variable inventory
 
+**Identity Rust (KEL-243, local):** `identity-server` reads `PORT` (8080), `JWT_SECRET`, `PLATFORM_FACTOR_KEY`, `RESEND_BASE_URL`, PostgreSQL and Redis settings and the five existing `SERVER_*_TIMEOUT_SECONDS` keys. gRPC listens on 50051.
+
+**Billing Rust (KEL-256, local):** `billing-server` reads `PORT` (8082), `JWT_SECRET`, `DATABASE_URL` or `DB_*`, `IDENTITY_GRPC_HOST` (localhost:50051) and `IDENTITY_PERMISSION_TIMEOUT_MS` (3000). [Local fixture](../evidence/kel243-kel256-runtime-and-finance.md).
+
 **Implemented (KEL-273), Chat Rust listener timeouts:** `chat-server` now reads the four existing chat timeout keys — `SERVER_READ_HEADER_TIMEOUT_SECONDS` (5), `SERVER_READ_TIMEOUT_SECONDS` (30), `SERVER_WRITE_TIMEOUT_SECONDS` (60) and `SERVER_IDLE_TIMEOUT_SECONDS` (120) — with Go `seconds()` semantics (empty, non-integer or non-positive falls back to the default). They bound real HTTP connections; an upgraded WebSocket is not cut. No new key. Evidence: Chat Rust `src/main.rs`, `src/serve.rs`, `src/limits.rs`; [timeout evidence](../evidence/kel273-chat-http-timeouts.md).
 
 **Chat Rust (KEL-246, local REST fixture):** `chat-server` reads `PORT` (8083), required `JWT_SECRET`, `DATABASE_URL` or `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`/`DB_SSLMODE` (existing migrated Chat DB), `IDENTITY_GRPC_HOST` (localhost:50051), `IDENTITY_PERMISSION_TIMEOUT_MS` (500), `ACADEMIC_SERVICE_URL`, `INTERNAL_SERVICE_CREDENTIAL`, `ACADEMIC_TIMEOUT_MS` (1000) and `SERVER_SHUTDOWN_TIMEOUT_SECONDS` (15). Nonpositive/invalid timeout values fall back. DB connectivity is checked before listening; pool maximum is 16 (all opened at startup since KEL-254), acquisition timeout 5s. No migration or deployment activation from this binary. Evidence: Chat Rust `src/main.rs`, `src/peers.rs`; [local evidence](../evidence/kel246-rust-chat-rest.md).
