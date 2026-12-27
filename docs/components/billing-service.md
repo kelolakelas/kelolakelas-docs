@@ -1,5 +1,11 @@
 # Billing service (`kelolakelas-billing-service`)
 
+**Implemented locally (KEL-241 and KEL-268).** Billing Rust opens read-only
+sessions by default. Its writable invoice profile supports optional renewal,
+expiry, private mail and recovery workers. Stop the current owner before
+switching. See the [local evidence](../evidence/kel241-kel268-billing.md) for the lifecycle
+lease difference and recovery procedure.
+
 **Implemented (KEL-270):** validated `RESEND_BASE_URL` config drives both transaction and subscription-worker email clients. Production HTTPS default, timeout/context, payload and idempotency remain; redirects are refused and plain HTTP requires literal loopback. Evidence: `internal/config/resend.go`, `pkg/email/endpoint_test.go`, [transport acceptance](../evidence/kel270-isolated-email-transport.md).
 
 **Implemented (KEL-221):** initial invoices include subscription/period metadata,
