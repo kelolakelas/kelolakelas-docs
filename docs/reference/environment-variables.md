@@ -1,5 +1,13 @@
 # Environment-variable inventory
 
+**Billing Rust (KEL-268, local)** Set `BILLING_WORKERS_ENABLED=true` with
+`BILLING_INVOICE_ENABLED=true` to run workers. Both default to false.
+The server rejects worker activation on read-only sessions. Private mail
+runs every minute. Expiry and reconciliation default to enabled at five
+and one minute respectively. Subscription renewals default to disabled
+with a daily interval. The existing Go worker flags and interval variables
+control the three schedules. [Evidence](../evidence/kel241-kel268-billing.md).
+
 **Billing Rust (KEL-266, local)** `BILLING_INVOICE_ENABLED=true` enables the finance mutations. `WITHDRAWAL_MINIMUM_AMOUNT` defaults to 50000 for missing or nonpositive values.
 
 **Identity Rust (KEL-255, local)** Invitation delivery uses the reset email settings. Explicit location coordinates bypass geocoding. With `GOOGLE_MAPS_GEOCODING_ENABLED=true`, address-only updates use `GOOGLE_MAPS_API_KEY`.
