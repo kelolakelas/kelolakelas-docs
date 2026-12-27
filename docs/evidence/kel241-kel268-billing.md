@@ -7,11 +7,11 @@ are no new migrations or Gateway routes.
 
 | Component | Go reference | Rust revision under test | Delivery |
 | --- | --- | --- | --- |
-| Billing | `147226cd1640d2baa21eb80302303cbdb48e3232` | `b646b91a43466a23fb2d81221d5393b9b78b71df` | [PR 9](  - See `gh event listen --help` for other event types.) |
-| Gateway fixture | `eb446bfebd97b1d1f37b790df1806c5242c86823` | `0b39244379ad579be2ebf35942c0e19d14aa831e` | [PR 28](  - See `gh event listen --help` for other event types.) |
+| Billing | `147226cd1640d2baa21eb80302303cbdb48e3232` | `b646b91a43466a23fb2d81221d5393b9b78b71df` | [PR 9](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/9) |
+| Gateway fixture | `eb446bfebd97b1d1f37b790df1806c5242c86823` | `0b39244379ad579be2ebf35942c0e19d14aa831e` | [PR 28](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/28) |
 
-The [fixture instructions](  - See `gh event listen --help` for other event types./blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/README.md), [pins](  - See `gh event listen --help` for other event types./blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/pins.json)
-and [paired observations](  - See `gh event listen --help` for other event types./blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/evidence.json) cover fresh and upgraded
+The [fixture instructions](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/README.md), [pins](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/pins.json)
+and [paired observations](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/0b39244379ad579be2ebf35942c0e19d14aa831e/ops/local/billing/evidence.json) cover fresh and upgraded
 PostgreSQL 18, Redis and loopback payment and email simulators. The
 upgraded arm retained a synthetic user and an unrelated wallet through
 Identity migration 17 and Billing migration 20261006000000. Both migration
