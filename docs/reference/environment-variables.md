@@ -1,5 +1,7 @@
 # Environment-variable inventory
 
+**Billing Rust (KEL-266, local)** `BILLING_INVOICE_ENABLED=true` enables the finance mutations. `WITHDRAWAL_MINIMUM_AMOUNT` defaults to 50000 for missing or nonpositive values.
+
 **Identity Rust (KEL-255, local)** Invitation delivery uses the reset email settings. Explicit location coordinates bypass geocoding. With `GOOGLE_MAPS_GEOCODING_ENABLED=true`, address-only updates use `GOOGLE_MAPS_API_KEY`.
 
 **Billing Rust (KEL-265, local)** The opt-in invoice profile adds the signed Duitku webhook and credential-only requeue. `ACADEMIC_SERVICE_URL` defaults to `http://localhost:8081`. `PAYMENT_RECONCILIATION_MAX_ATTEMPTS` defaults to 10.
