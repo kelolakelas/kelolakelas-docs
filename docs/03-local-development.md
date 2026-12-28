@@ -1,6 +1,6 @@
 # Local development
 
-**KEL-235 local verification.** Use the [isolated runbook](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/be15eb2334b6ea6cb3957bc7644551df42eb2328/ops/local/final/README.md) for the all-Rust candidate. Use the same PostgreSQL and Redis state on rollback. Keep reset separate from rollback. The [decision](adr/0091-local-rust-stack.md) and [evidence](evidence/kel235-local-stack.md) describe the boundaries.
+**KEL-235 local verification.** Use the [isolated runbook](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/06c8228cc3cd98cf0f48a4cff35e8ab7d469f4f8/ops/local/final/README.md) for the all-Rust stack. Use the same PostgreSQL and Redis state on rollback. Keep reset separate from rollback. The [decision](adr/0091-local-rust-stack.md) and [evidence](evidence/kel235-local-stack.md) describe the boundaries.
 
 The legacy host commands below remain a code-derived local-start guide, not a verified end-to-end procedure. Do not run migration/seed commands against an unknown database.
 
