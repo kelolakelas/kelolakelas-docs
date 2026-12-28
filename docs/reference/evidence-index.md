@@ -1,5 +1,7 @@
 # Evidence index
 
+**KEL-235:** [Local stack verification](../evidence/kel235-local-stack.md), [contract report](../evidence/kel235-contracts.json) and [ADR 0091](../adr/0091-local-rust-stack.md). The report identifies the measured Go and Rust revisions for each contract.
+
 **KEL-240:** [Academic checkout and rollback](../evidence/kel240-academic-handoff.md) covers the final seat, private approval, duplicate callbacks and Go readback.
 
 **KEL-242:** [Billing handoff and rollback](../evidence/kel242-billing-handoff.md) covers the four Academic and Billing combinations, worker recovery and the all-Rust Next.js checkout.

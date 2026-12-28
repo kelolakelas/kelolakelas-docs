@@ -1,5 +1,7 @@
 # Local development
 
+**KEL-235 local verification.** Use the [isolated runbook](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/be15eb2334b6ea6cb3957bc7644551df42eb2328/ops/local/final/README.md) for the all-Rust candidate. Use the same PostgreSQL and Redis state on rollback. Keep reset separate from rollback. The [decision](adr/0091-local-rust-stack.md) and [evidence](evidence/kel235-local-stack.md) describe the boundaries.
+
 The legacy host commands below remain a code-derived local-start guide, not a verified end-to-end procedure. Do not run migration/seed commands against an unknown database.
 
 **Implemented (KEL-244):** a separate sandbox-only all-Go bootstrap is now delivered in `kelolakelas-api-gateway-rust/ops/local/` at `50877281ad6adc0f219cac889d7e4c50be92a468`. Its audited collector independently verified two boot/reset/down cycles, readiness, original migrations, SQL/Redis reset and negative DB/provider controls. Never execute its launcher on the host or use its reference Compose topology as an isolation runner. See [bootstrap evidence and limitations](evidence/kel244-isolated-bootstrap.md). This is not Rust route parity or a web/login fixture.
