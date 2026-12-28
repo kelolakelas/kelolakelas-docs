@@ -1,5 +1,7 @@
 # Evidence index
 
+**KEL-242:** [Billing handoff and rollback](../evidence/kel242-billing-handoff.md) covers the four Academic and Billing combinations, worker recovery and the all-Rust Next.js checkout.
+
 **KEL-234:** [publication feedback acceptance snapshot](../evidence/kel234-publication-feedback.md);
 the publish-success message is empty without replacing it with equivalent copy.
 Real action/component tests with a gateway double cover publish, server-record

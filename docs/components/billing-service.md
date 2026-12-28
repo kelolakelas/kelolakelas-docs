@@ -1,5 +1,7 @@
 # Billing service (`kelolakelas-billing-service`)
 
+**Verified locally (KEL-242).** Wait for the current owner to exit before starting the other runtime against the same database. The Go rollback fix uses the stored lifecycle claim timestamp. [Handoff evidence](../evidence/kel242-billing-handoff.md).
+
 **Implemented locally (KEL-241 and KEL-268).** Billing Rust opens read-only
 sessions by default. Its writable invoice profile supports optional renewal,
 expiry, private mail and recovery workers. Stop the current owner before
