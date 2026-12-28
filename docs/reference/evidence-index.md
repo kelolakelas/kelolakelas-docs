@@ -1,5 +1,7 @@
 # Evidence index
 
+**KEL-240:** [Academic checkout and rollback](../evidence/kel240-academic-handoff.md) covers the final seat, private approval, duplicate callbacks and Go readback.
+
 **KEL-242:** [Billing handoff and rollback](../evidence/kel242-billing-handoff.md) covers the four Academic and Billing combinations, worker recovery and the all-Rust Next.js checkout.
 
 **KEL-234:** [publication feedback acceptance snapshot](../evidence/kel234-publication-feedback.md);
