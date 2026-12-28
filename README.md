@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Verified locally (KEL-242)** Billing Go → Rust → Go preserved in-flight payments and worker claims. Chromium completed a checkout with all five Rust servers. [Evidence and tested revisions](docs/evidence/kel242-billing-handoff.md).
+
 **Verified locally (KEL-238)** Identity Rust serves tenant Creator requests and matches the existing invitation contract. [Integration evidence](docs/evidence/kel238-identity.md).
 
 **Implemented locally (KEL-241 and KEL-268)** Billing Rust serves 14 read contracts and supports opt-in renewal, expiry, email and recovery jobs. [Read and worker evidence](docs/evidence/kel241-kel268-billing.md).
