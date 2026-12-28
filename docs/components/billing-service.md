@@ -1,5 +1,7 @@
 # Billing service (`kelolakelas-billing-service`)
 
+**KEL-235.** Rust Billing exposes liveness and database readiness on both invoice profiles. The cancellation replay candidate omits reconciliation fields for an already cancelled invoice, matching the Go enrollment lookup. [Evidence](../evidence/kel235-local-stack.md).
+
 **Verified locally (KEL-242).** Wait for the current owner to exit before starting the other runtime against the same database. The Go rollback fix uses the stored lifecycle claim timestamp. [Handoff evidence](../evidence/kel242-billing-handoff.md).
 
 **Implemented locally (KEL-241 and KEL-268).** Billing Rust opens read-only

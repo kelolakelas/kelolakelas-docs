@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Verified locally (KEL-235)** The candidate stack booted with five Rust servers and Next.js. The Go → Rust → Go test matched the control state on both histories. [Evidence and remaining checks](docs/evidence/kel235-local-stack.md).
+
 **Verified locally (KEL-240)** Academic Go → Rust → Go preserved checkout, private approval and report state with Go Billing. [Evidence](docs/evidence/kel240-academic-handoff.md).
 
 **Verified locally (KEL-242)** Billing Go → Rust → Go preserved in-flight payments and worker claims. Chromium completed a checkout with all five Rust servers. [Evidence and tested revisions](docs/evidence/kel242-billing-handoff.md).

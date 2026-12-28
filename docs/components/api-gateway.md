@@ -1,5 +1,7 @@
 # API gateway (`kelolakelas-api-gateway`)
 
+**KEL-235 candidate.** The isolated all-Rust profile serves pinned Identity, Academic and Billing Swagger pages and specifications. Other profiles proxy their service documentation. [Evidence](../evidence/kel235-local-stack.md).
+
 **Implemented (KEL-254), Chat WebSocket inventory:** Gateway Rust `00d521853c95e6c087bd4fdb2dc4f9f1478ff47a` ([PR #20](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/20)) attributes the existing `POST /api/v1/chat/ws-tickets` and `GET /api/v1/chat/ws` contracts to KEL-254 in `ops/local/inventory.{py,json}`. Inventory metadata only: no route, guard or proxy change. See [WebSocket evidence](../evidence/kel254-chat-websocket.md).
 
 **Implemented (KEL-253), Chat internal write inventory:** Gateway Rust `7de9bd547557657ef61dc608b3edbc0c7ebaf2d8` ([PR #19](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/19)) adds `chatInternalContracts` to `ops/local/inventory.{py,json}` for the three credential-only Chat internal POST endpoints (`/internal/notifications`, `/internal/schedule-request-payment-links`, `/internal/private-request-events`), owned by chat-rust and never gateway-mounted. Inventory metadata only: no Gateway route, guard or proxy change. See [internal write evidence](../evidence/kel253-chat-internal-writes.md).
