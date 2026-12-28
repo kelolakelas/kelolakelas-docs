@@ -1,6 +1,6 @@
 # Identity service (`kelolakelas-identity-service`)
 
-**KEL-235 candidate.** Login and registration return field validation messages in Go declaration order for missing and invalid values. The comparison covers user, tenant and invited user registration. [Evidence](../evidence/kel235-local-stack.md).
+**KEL-235.** Login and registration return field validation messages in Go declaration order for missing and invalid values. The comparison covers user, tenant and invited user registration. [Evidence](../evidence/kel235-local-stack.md).
 
 **Implemented locally (KEL-238).** Identity Rust serves tenant Creator requests and preserves the existing invitation response and cache policy. [Integration evidence](../evidence/kel238-identity.md).
 

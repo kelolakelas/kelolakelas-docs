@@ -3,15 +3,15 @@
 **Verified locally** using a network namespace, PostgreSQL 18, Redis, a
 loopback Duitku simulator, a local email sink and synthetic accounts.
 The [contract report](kel235-contracts.json) records the tested heads and
-per-contract evidence. The local changes are in
+per-contract evidence. The merged changes are in
 [Gateway PR 32](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/32),
 [Identity PR 12](https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/12)
-and [Billing PR 11](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/11).
+[Gateway PR 33](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/33) and [Billing PR 11](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/11).
 Billing readiness was merged in [PR 10](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/10).
 
 ## Boot and rollback
 
-The [local runbook](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/be15eb2334b6ea6cb3957bc7644551df42eb2328/ops/local/final/README.md)
+The [local runbook](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/blob/06c8228cc3cd98cf0f48a4cff35e8ab7d469f4f8/ops/local/final/README.md)
 describes the sealed launcher and the independent comparison runs. Fresh and
 upgraded histories each booted the Rust stack twice. The upgraded history
 started two migrations earlier, with an existing user and an unrelated wallet.
@@ -30,8 +30,8 @@ WebSocket open and close, and single-use ticket rejection ran at each stage.
 
 | History | Go p95 | Rust p95 | HTTP 5xx | State digest compared with Go |
 | --- | ---: | ---: | ---: | --- |
-| Fresh | 4.23 ms | 14.44 ms | 0/90 | Equal |
-| Upgraded | 5.63 ms | 13.18 ms | 0/90 | Equal |
+| Fresh | 3.33 ms | 13.09 ms | 0/90 | Equal |
+| Upgraded | 2.66 ms | 14.40 ms | 0/90 | Equal |
 
 These are local catalog reads, with 30 samples at each stage. Go combines
 the first and last stage. The sample does not measure production capacity.
@@ -53,24 +53,49 @@ or stopped. The 70 Billing read and worker observations matched, including
 grace, renewal, expiry, recovery and both directions of worker handoff.
 The Chat switch passed with Go and Rust Academic on both histories.
 
-## Evidence scope
+## Final contract checks
 
-The report contains 273 unique contract IDs with a Rust owner and both
-histories. The `source` index identifies the measured revision pair. The
-service sweeps combine earlier leaf captures with current Billing probes.
-The report stores SHA-256 digests of the expected and actual observations.
-For 507 of 546 entries the observations were identical. For 39 entries the
-original comparator passed with differing raw observations. These are
-marked `source-comparator` for review.
+The report covers 273 unique contract IDs on both histories. Each source
+points to a tested Go and Rust revision pair. The three merged service trees
+matched their tested PR heads. Gateway PR 33 pinned UTC and a 30-minute
+catalog snapshot TTL for the fixture. The test runs use a combination of
+whole-stack comparisons, mixed peers and isolated service probes.
 
-The separate `stack` section covers the current heads. All 155 Gateway
-routes matched for both histories on anonymous requests and empty JSON,
-including the three service Swagger pages. The probes compare HTTP status,
-media type, redirects and body. The Billing probes also compare authenticated
-internal invoice creation, replay, cancellation, voucher preview, private
-invoice lookup, requeue and duplicate signed callback effects. Dynamic
-timestamps were parsed and normalized before comparison.
+The comparator matched 544 of 546 observations directly. Both remaining
+entries cover Gateway configuration limits. The Go reference supplied five
+samples per history for the stalled request body. Rust returned 502 on both.
+The Go samples returned 502 on fresh and 502 or 504 on legacy. The comparator
+requires the observed Rust status to occur in the corresponding Go sample
+and the other fields to agree. The report includes the raw timer observations.
 
-The archived leaf results preserve their original revisions. A complete
-new replay of every authenticated and internal contract against a single
-set of final merged heads remains outstanding.
+- Gateway compared 155 anonymous routes and separately checked forwarding
+  and guards with a listener tap. The proxy suite covered 22 cases and the
+  WebSocket suite exercised seven frame and connection modes. Active HTTP
+  and WebSocket traffic drained on shutdown. The timeout test exited with
+  status 1. Six callback and mutation arrivals occurred once each across
+  the three listener lifetimes.
+- The Redis test alternated Go and Rust listeners for five requests and
+  reversed the starting owner. Both orders preserved counter expiry and
+  returned 429 on the third request. The different method and path kept
+  separate counters.
+- Academic compared 105 catalog and 306 operations cases per history.
+  Four read groups matched on Go, Rust and Go again. The write probes
+  sampled 49 routes with independent resets. The four worker families
+  generated sessions, captured a reminder and delivered both Chat events.
+  A failed private event was requeued. The stale catalog test returned
+  equal content. Go refreshed two stored snapshots and Rust overlaid the
+  Identity data at read time. The separate 30-request p95 measurements
+  are recorded under `catalog`.
+- Identity passed 148 comparisons across the two histories. The platform
+  and finance suite compared 27 contracts per history. Billing also
+  checked signed callback replay, invoice lookup, preview, requeue and
+  duplicate cancellation. The second cancellation omitted reconciliation
+  fields. Chat compared REST endpoints and three internal writes. The
+  switch retained three rooms, four messages and one read marker.
+- Chromium rendered the catalog on both runtimes in each history. The
+  browser checkout used the local payment simulator and email sink.
+
+The report stores response digests and records the measured revisions.
+The service probes normalize dynamic identifiers and timestamps where
+needed. The switch and browser checks also verify state independently.
+The local results cover the fixture only.

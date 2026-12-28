@@ -1,6 +1,6 @@
 # ADR 0091: Switch the local backend as one stack
 
-Status: Proposed for KEL-235 local verification.
+Status: Accepted for KEL-235 local verification.
 
 ## Context
 
