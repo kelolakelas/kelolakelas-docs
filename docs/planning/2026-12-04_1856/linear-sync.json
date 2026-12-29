@@ -1,0 +1,549 @@
+{
+  "status": "verified",
+  "project": {
+    "id": "P-KEL-35",
+    "url": "https://linear.app/farid-zamani/project/migrasi-backend-kelolakelas-ke-rust-secara-lokal-6bf8d993c076"
+  },
+  "repositories": [
+    {
+      "name": "kelolakelas-api-gateway-rust",
+      "url": "https://github.com/kelolakelas/kelolakelas-api-gateway-rust",
+      "visibility": "public",
+      "bootstrapPr": "https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/1",
+      "main": "5e6d147f944e35ddfcba82a458b6559cf8ed105f",
+      "postMergeCi": "https://github.com/kelolakelas/kelolakelas-api-gateway-rust/actions/runs/47330179806"
+    },
+    {
+      "name": "kelolakelas-chat-service-rust",
+      "url": "https://github.com/kelolakelas/kelolakelas-chat-service-rust",
+      "visibility": "public",
+      "bootstrapPr": "https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/1",
+      "main": "0f42dd9df53dcc1b9f3279601579ea30661d3b0b",
+      "postMergeCi": "https://github.com/kelolakelas/kelolakelas-chat-service-rust/actions/runs/47330183292"
+    },
+    {
+      "name": "kelolakelas-identity-service-rust",
+      "url": "https://github.com/kelolakelas/kelolakelas-identity-service-rust",
+      "visibility": "public",
+      "bootstrapPr": "https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/1",
+      "main": "ddb5ec01074a07a0f5009a7cb47bd92d48ca99b9",
+      "postMergeCi": "https://github.com/kelolakelas/kelolakelas-identity-service-rust/actions/runs/47330180755"
+    },
+    {
+      "name": "kelolakelas-academic-service-rust",
+      "url": "https://github.com/kelolakelas/kelolakelas-academic-service-rust",
+      "visibility": "public",
+      "bootstrapPr": "https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/1",
+      "main": "c5a3de12e366c0e072d52bb19314c16f6ee12c84",
+      "postMergeCi": "https://github.com/kelolakelas/kelolakelas-academic-service-rust/actions/runs/47330198348"
+    },
+    {
+      "name": "kelolakelas-billing-service-rust",
+      "url": "https://github.com/kelolakelas/kelolakelas-billing-service-rust",
+      "visibility": "public",
+      "bootstrapPr": "https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/1",
+      "main": "4cb6d030cb3de13ec0dd12837cbfefe07923a803",
+      "postMergeCi": "https://github.com/kelolakelas/kelolakelas-billing-service-rust/actions/runs/47330203959"
+    }
+  ],
+  "parents": {
+    "KEL-235": {
+      "children": [
+        "KEL-244",
+        "KEL-247",
+        "KEL-249"
+      ],
+      "blockedBy": [
+        "KEL-244",
+        "KEL-247",
+        "KEL-249"
+      ],
+      "labels": [
+        "api-gateway-rust",
+        "identity-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-236": {
+      "children": [
+        "KEL-245",
+        "KEL-250",
+        "KEL-248",
+        "KEL-251"
+      ],
+      "blockedBy": [
+        "KEL-248",
+        "KEL-250",
+        "KEL-245",
+        "KEL-251",
+        "KEL-235"
+      ],
+      "labels": [
+        "api-gateway-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-237": {
+      "children": [
+        "KEL-246",
+        "KEL-253",
+        "KEL-254"
+      ],
+      "blockedBy": [
+        "KEL-253",
+        "KEL-246",
+        "KEL-254",
+        "KEL-236"
+      ],
+      "labels": [
+        "chat-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-238": {
+      "children": [
+        "KEL-243",
+        "KEL-252",
+        "KEL-255",
+        "KEL-257"
+      ],
+      "blockedBy": [
+        "KEL-243",
+        "KEL-255",
+        "KEL-252",
+        "KEL-257",
+        "KEL-236"
+      ],
+      "labels": [
+        "identity-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-239": {
+      "children": [
+        "KEL-258",
+        "KEL-259"
+      ],
+      "blockedBy": [
+        "KEL-259",
+        "KEL-258",
+        "KEL-236"
+      ],
+      "labels": [
+        "academic-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-240": {
+      "children": [
+        "KEL-262",
+        "KEL-263",
+        "KEL-264",
+        "KEL-267"
+      ],
+      "blockedBy": [
+        "KEL-264",
+        "KEL-262",
+        "KEL-263",
+        "KEL-267",
+        "KEL-238",
+        "KEL-239",
+        "KEL-237"
+      ],
+      "labels": [
+        "academic-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-241": {
+      "children": [
+        "KEL-256",
+        "KEL-261"
+      ],
+      "blockedBy": [
+        "KEL-261",
+        "KEL-256",
+        "KEL-236"
+      ],
+      "labels": [
+        "billing-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    },
+    "KEL-242": {
+      "children": [
+        "KEL-260",
+        "KEL-265",
+        "KEL-266",
+        "KEL-268"
+      ],
+      "blockedBy": [
+        "KEL-266",
+        "KEL-260",
+        "KEL-268",
+        "KEL-265",
+        "KEL-241",
+        "KEL-240"
+      ],
+      "labels": [
+        "billing-rust",
+        "Refactor"
+      ],
+      "estimate": null
+    }
+  },
+  "issues": {
+    "local-compose": {
+      "id": "KEL-244",
+      "url": "https://linear.app/farid-zamani/issue/KEL-244/bootstrap-stack-go-dan-dependency-lokal-terisolasi",
+      "uuid": "5b0ba7cf-7424-4e2b-9dc0-9935ab3be9e2",
+      "title": "Bootstrap stack Go dan dependency lokal terisolasi",
+      "parent": "KEL-235",
+      "estimate": 2,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": []
+    },
+    "parity-harness": {
+      "id": "KEL-247",
+      "url": "https://linear.app/farid-zamani/issue/KEL-247/buat-inventaris-kontrak-dan-harness-diferensial-go-rust",
+      "uuid": "05e395d8-21f6-4073-b589-f3dcd829aa49",
+      "title": "Buat inventaris kontrak dan harness diferensial Go\u2013Rust",
+      "parent": "KEL-235",
+      "estimate": 3,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": [
+        "KEL-244"
+      ]
+    },
+    "toolchain-proto-spike": {
+      "id": "KEL-249",
+      "url": "https://linear.app/farid-zamani/issue/KEL-249/validasi-stack-rust-dan-pulihkan-kontrak-protobuf-identity",
+      "uuid": "075c47e1-dfe3-492b-9383-5f05421f2147",
+      "title": "Validasi stack Rust dan pulihkan kontrak protobuf Identity",
+      "parent": "KEL-235",
+      "estimate": 3,
+      "label": "identity-rust",
+      "repo": "kelolakelas-identity-service-rust",
+      "blockedBy": [
+        "KEL-244"
+      ]
+    },
+    "gateway-runtime": {
+      "id": "KEL-245",
+      "url": "https://linear.app/farid-zamani/issue/KEL-245/port-config-route-inventory-health-dan-lifecycle-gateway",
+      "uuid": "795d06ab-11af-4f43-a1a9-7bf6e45269ed",
+      "title": "Port config, route inventory, health dan lifecycle Gateway",
+      "parent": "KEL-236",
+      "estimate": 2,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "gateway-http": {
+      "id": "KEL-250",
+      "url": "https://linear.app/farid-zamani/issue/KEL-250/port-reverse-proxy-http-streaming-dan-callback-gateway",
+      "uuid": "fc56953e-4160-49de-aab9-665513961996",
+      "title": "Port reverse proxy HTTP, streaming dan callback Gateway",
+      "parent": "KEL-236",
+      "estimate": 3,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": [
+        "KEL-245"
+      ]
+    },
+    "gateway-auth": {
+      "id": "KEL-248",
+      "url": "https://linear.app/farid-zamani/issue/KEL-248/port-jwt-tenant-boundary-cors-dan-redis-limiter-gateway",
+      "uuid": "06cdd273-24fb-456a-82c5-d9a5265c3395",
+      "title": "Port JWT, tenant boundary, CORS dan Redis limiter Gateway",
+      "parent": "KEL-236",
+      "estimate": 3,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": [
+        "KEL-245"
+      ]
+    },
+    "gateway-ws": {
+      "id": "KEL-251",
+      "url": "https://linear.app/farid-zamani/issue/KEL-251/port-websocket-relay-dan-verifikasi-gateway-dengan-peer-go",
+      "uuid": "cafef054-2ae1-4613-9743-9e514e4fc3b5",
+      "title": "Port WebSocket relay dan verifikasi Gateway dengan peer Go",
+      "parent": "KEL-236",
+      "estimate": 3,
+      "label": "api-gateway-rust",
+      "repo": "kelolakelas-api-gateway-rust",
+      "blockedBy": [
+        "KEL-248",
+        "KEL-250"
+      ]
+    },
+    "chat-rest": {
+      "id": "KEL-246",
+      "url": "https://linear.app/farid-zamani/issue/KEL-246/port-chat-rest-scope-dan-penyimpanan-percakapan",
+      "uuid": "1776b379-4d95-4a76-8098-6f9fb725723f",
+      "title": "Port Chat REST, scope dan penyimpanan percakapan",
+      "parent": "KEL-237",
+      "estimate": 3,
+      "label": "chat-rust",
+      "repo": "kelolakelas-chat-service-rust",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "chat-events": {
+      "id": "KEL-253",
+      "url": "https://linear.app/farid-zamani/issue/KEL-253/port-internal-events-payment-link-dan-notifikasi-chat",
+      "uuid": "60d735b8-5ea1-4810-b01f-52022858d52a",
+      "title": "Port internal events, payment link dan notifikasi Chat",
+      "parent": "KEL-237",
+      "estimate": 3,
+      "label": "chat-rust",
+      "repo": "kelolakelas-chat-service-rust",
+      "blockedBy": [
+        "KEL-246"
+      ]
+    },
+    "chat-ws": {
+      "id": "KEL-254",
+      "url": "https://linear.app/farid-zamani/issue/KEL-254/port-ticket-hub-dan-reconnect-websocket-chat",
+      "uuid": "4990684b-f826-4408-bbac-401dbe685084",
+      "title": "Port ticket, hub dan reconnect WebSocket Chat",
+      "parent": "KEL-237",
+      "estimate": 3,
+      "label": "chat-rust",
+      "repo": "kelolakelas-chat-service-rust",
+      "blockedBy": [
+        "KEL-246"
+      ]
+    },
+    "identity-rpc": {
+      "id": "KEL-243",
+      "url": "https://linear.app/farid-zamani/issue/KEL-243/port-runtime-dan-semua-rpc-identity",
+      "uuid": "651fcf12-b210-4be8-91fd-e3849c98b890",
+      "title": "Port runtime dan semua RPC Identity",
+      "parent": "KEL-238",
+      "estimate": 3,
+      "label": "identity-rust",
+      "repo": "kelolakelas-identity-service-rust",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "identity-auth": {
+      "id": "KEL-252",
+      "url": "https://linear.app/farid-zamani/issue/KEL-252/port-auth-sesi-reset-password-dan-platform-totp",
+      "uuid": "b165d011-13b2-4dc3-8fc5-18de2813b9b3",
+      "title": "Port auth, sesi, reset password dan platform TOTP",
+      "parent": "KEL-238",
+      "estimate": 3,
+      "label": "identity-rust",
+      "repo": "kelolakelas-identity-service-rust",
+      "blockedBy": [
+        "KEL-243"
+      ]
+    },
+    "identity-rbac": {
+      "id": "KEL-255",
+      "url": "https://linear.app/farid-zamani/issue/KEL-255/port-tenant-invitation-member-dan-role-identity",
+      "uuid": "29429861-4ff0-4008-9574-4f8144fe5ead",
+      "title": "Port tenant, invitation, member dan role Identity",
+      "parent": "KEL-238",
+      "estimate": 3,
+      "label": "identity-rust",
+      "repo": "kelolakelas-identity-service-rust",
+      "blockedBy": [
+        "KEL-252"
+      ]
+    },
+    "identity-platform": {
+      "id": "KEL-257",
+      "url": "https://linear.app/farid-zamani/issue/KEL-257/port-kebijakan-dan-operator-platform-identity",
+      "uuid": "296b1ec3-c4f4-4e0e-bf7f-bbcd6ad83d02",
+      "title": "Port kebijakan dan operator platform Identity",
+      "parent": "KEL-238",
+      "estimate": 3,
+      "label": "identity-rust",
+      "repo": "kelolakelas-identity-service-rust",
+      "blockedBy": [
+        "KEL-252"
+      ]
+    },
+    "academic-catalog": {
+      "id": "KEL-258",
+      "url": "https://linear.app/farid-zamani/issue/KEL-258/port-katalog-publik-dan-konfigurasi-kelas-academic",
+      "uuid": "218713c9-7cd9-49fa-9adf-71547a5d62a7",
+      "title": "Port katalog publik dan konfigurasi kelas Academic",
+      "parent": "KEL-239",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "academic-ops-read": {
+      "id": "KEL-259",
+      "url": "https://linear.app/farid-zamani/issue/KEL-259/port-pembacaan-siswa-enrollment-sesi-dan-laporan-academic",
+      "uuid": "4b67357f-3671-46e7-9627-43340a81eaa7",
+      "title": "Port pembacaan siswa, enrollment, sesi, dan laporan Academic",
+      "parent": "KEL-239",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-258"
+      ]
+    },
+    "academic-class-write": {
+      "id": "KEL-262",
+      "url": "https://linear.app/farid-zamani/issue/KEL-262/port-mutasi-kategori-kelas-siswa-dan-jadwal-academic",
+      "uuid": "30f96c51-6c55-4d19-b3de-b7f4fd3d90e4",
+      "title": "Port mutasi kategori, kelas, siswa, dan jadwal Academic",
+      "parent": "KEL-240",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-258"
+      ]
+    },
+    "academic-enrollment": {
+      "id": "KEL-263",
+      "url": "https://linear.app/farid-zamani/issue/KEL-263/port-checkout-permintaan-privat-dan-lifecycle-enrollment",
+      "uuid": "62872575-d11f-41e0-82f1-8e5560bdd592",
+      "title": "Port checkout, permintaan privat dan lifecycle enrollment",
+      "parent": "KEL-240",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-262"
+      ]
+    },
+    "academic-session-write": {
+      "id": "KEL-264",
+      "url": "https://linear.app/farid-zamani/issue/KEL-264/port-reschedule-tutor-attendance-dan-report-academic",
+      "uuid": "971f494a-940d-42fe-b061-5360bfaeade4",
+      "title": "Port reschedule, tutor, attendance dan report Academic",
+      "parent": "KEL-240",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-262",
+        "KEL-259"
+      ]
+    },
+    "academic-workers": {
+      "id": "KEL-267",
+      "url": "https://linear.app/farid-zamani/issue/KEL-267/port-generation-reminder-wib-dan-outbox-academic",
+      "uuid": "c108b4b9-dd29-4840-9252-7e101edbccd1",
+      "title": "Port generation, reminder WIB, dan outbox Academic",
+      "parent": "KEL-240",
+      "estimate": 3,
+      "label": "academic-rust",
+      "repo": "kelolakelas-academic-service-rust",
+      "blockedBy": [
+        "KEL-263",
+        "KEL-264"
+      ]
+    },
+    "billing-reports": {
+      "id": "KEL-256",
+      "url": "https://linear.app/farid-zamani/issue/KEL-256/port-transaksi-ringkasan-csv-wallet-dan-ledger-billing",
+      "uuid": "4e5eb115-deec-4f32-812d-058d02cb1048",
+      "title": "Port transaksi, ringkasan, CSV, wallet dan ledger Billing",
+      "parent": "KEL-241",
+      "estimate": 3,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "billing-ops-read": {
+      "id": "KEL-261",
+      "url": "https://linear.app/farid-zamani/issue/KEL-261/port-pembacaan-operator-rekening-voucher-dan-withdrawal-billing",
+      "uuid": "dafede72-8cf1-49ed-b989-24016918f01f",
+      "title": "Port pembacaan operator, rekening, voucher dan withdrawal Billing",
+      "parent": "KEL-241",
+      "estimate": 2,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-256"
+      ]
+    },
+    "billing-invoice": {
+      "id": "KEL-260",
+      "url": "https://linear.app/farid-zamani/issue/KEL-260/port-invoice-voucher-preview-dan-intent-pembayaran-billing",
+      "uuid": "af318e51-1b94-4a88-9cad-508c21bbd08d",
+      "title": "Port invoice, voucher preview dan intent pembayaran Billing",
+      "parent": "KEL-242",
+      "estimate": 3,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-256"
+      ]
+    },
+    "billing-callback": {
+      "id": "KEL-265",
+      "url": "https://linear.app/farid-zamani/issue/KEL-265/port-callback-duitku-dan-rekonsiliasi-pembayaran-billing",
+      "uuid": "689980a0-9843-4395-bcc6-533bb5cabf8e",
+      "title": "Port callback Duitku dan rekonsiliasi pembayaran Billing",
+      "parent": "KEL-242",
+      "estimate": 3,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-260"
+      ]
+    },
+    "billing-finance-write": {
+      "id": "KEL-266",
+      "url": "https://linear.app/farid-zamani/issue/KEL-266/port-mutasi-voucher-refund-wallet-dan-withdrawal-billing",
+      "uuid": "f3594629-ec79-4b88-b9ac-54ad5b0b4acb",
+      "title": "Port mutasi voucher, refund, wallet dan withdrawal Billing",
+      "parent": "KEL-242",
+      "estimate": 3,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-261",
+        "KEL-260"
+      ]
+    },
+    "billing-workers": {
+      "id": "KEL-268",
+      "url": "https://linear.app/farid-zamani/issue/KEL-268/port-renewal-expiry-email-dan-recovery-worker-billing",
+      "uuid": "057a1406-0f12-4638-a655-9544437409fa",
+      "title": "Port renewal, expiry, email dan recovery worker Billing",
+      "parent": "KEL-242",
+      "estimate": 3,
+      "label": "billing-rust",
+      "repo": "kelolakelas-billing-service-rust",
+      "blockedBy": [
+        "KEL-266",
+        "KEL-265"
+      ]
+    }
+  },
+  "verification": {
+    "issues": 34,
+    "blockedBy": 66
+  }
+}
