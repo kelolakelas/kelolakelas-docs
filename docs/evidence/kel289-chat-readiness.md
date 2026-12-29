@@ -1,6 +1,6 @@
 # KEL-289 Chat Rust PostgreSQL readiness
 
-**Implemented** in [Chat Rust PR #8](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/8). The router in `src/http.rs` exposes `GET /ready` without credentials. `Service::database_ready` in `src/service.rs` applies a one-second timeout to `SELECT 1` through the shared SQLx pool, including acquisition. Each request checks the database again. The response reports only the service and status fields.
+**Implemented** on main at `7fd0f53668dbf4d8adf71644b9c236ce43d2efc0` in [Chat Rust PR #8](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/8). The router in `src/http.rs` exposes `GET /ready` without credentials. `Service::database_ready` in `src/service.rs` applies a one-second timeout to `SELECT 1` through the shared SQLx pool, including acquisition. Each request checks the database again. The response reports only the service and status fields.
 
 | PostgreSQL | HTTP | Response |
 | --- | --- | --- |
