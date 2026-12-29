@@ -63,3 +63,23 @@ Execute live verification **sequentially** on a shared staging cluster so fault 
 - API Deployments (`kel-academic-api`, `kel-billing-api`) keep all worker flags `false`. `kel-billing-api` keeps `BILLING_INVOICE_ENABLED=true`.
 - Worker Deployments (`kel-academic-worker`, `kel-billing-worker`) use `replicas: 1` and `strategy: Recreate` with no blocking PDB, ensuring the previous pod terminates before the replacement starts.
 - Pause workers cleanly during incident triage by scaling `kel-academic-worker` or `kel-billing-worker` to `0`.
+
+## 6. Low-Cost Dev Budget Profile (`dev-budget`, <= $40/month)
+
+For early development under a `$40/month` GCP credit (`kelolakelas-infra` PR #11, merge `7298393`), use the `dev-budget` environment (`terraform/environments/dev-budget` + `k8s/overlays/dev-budget`):
+
+- **Cluster & cost profile (`~$26.7/month` estimate):** GKE Zonal Free Tier (`asia-southeast2-a`, `$0` control plane for the first zonal cluster per billing account), 1× `e2-standard-2` Spot node (30 GB `pd-balanced` disk), public node (`enable_private_nodes = false`, no Cloud NAT), and Managed Prometheus disabled.
+- **State isolation:** GCS remote backend prefix `kelolakelas/dev-budget` with `dev_budget_state_writers` IAM condition in `terraform/bootstrap/state-bucket`.
+- **Ingress (`kelolakelas.com`):** Regional External ALB / Gateway API resources are deleted; only `kel-gateway:8000` is exposed via Cloudflare Tunnel (`cloudflared`, `CF-Connecting-IP` trusted from pod CIDR `10.80.0.0/14`). Create `cloudflared-tunnel-secret` out-of-band in `kelolakelas-dev` before rollout.
+- **External data services:** Cloud SQL and Memorystore Redis are disabled (`cloud-sql-proxy` sidecars are removed by Kustomize patch). ConfigMaps target external Neon PostgreSQL (`DB_SSLMODE=require`, egress TCP `5432`) and Upstash Redis (`REDIS_TLS=true`, egress TCP `6379`).
+- **Release dry-run & rollout:**
+
+```bash
+python3 -B scripts/release_staging.py \
+  --overlay k8s/overlays/dev-budget \
+  --manifest releases/dev-budget/digests.yaml \
+  --dry-run
+```
+
+  When `cloudflared` is present in the rendered overlay, `release_staging.py` rolls it out after `kel-gateway`.
+- **Neon TLS prerequisite:** `kel-db` already includes `tls-rustls-ring-native-roots`, and Gateway/Identity already include Redis TLS (`tokio-rustls-comp`) for Upstash. However, the four Rust servers (`identity`, `academic`, `billing`, `chat`) still compile `sqlx` without TLS features and with hardcoded pool sizes; enable `tls-rustls-ring-native-roots` (and ideally configurable `DB_MAX_CONNECTIONS`) before deploying against Neon.

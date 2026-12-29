@@ -1,0 +1,84 @@
+{
+  "schema": "kelolakelas.planning-run/v1",
+  "runId": "2026-12-04_1856",
+  "createdAt": "2026-12-04T11:56:10.083Z",
+  "previousRun": {
+    "runId": "2026-12-04_1827",
+    "path": "kelolakelas-docs/docs/planning/2026-12-04_1827",
+    "createdAt": "2026-12-04T11:27:14.904Z",
+    "repositories": {
+      "kelolakelas-web": {
+        "branch": "main",
+        "head": "2ca20fabe286e35d9872da3f80224b299a925076",
+        "dirty": false
+      },
+      "kelolakelas-api-gateway": {
+        "branch": "main",
+        "head": "36d56effd1c621a984815f8ccd21845b70ab3e3b",
+        "dirty": false
+      },
+      "kelolakelas-identity-service": {
+        "branch": "main",
+        "head": "7808fe515e51f2228e004bf969472f8fc92e8258",
+        "dirty": false
+      },
+      "kelolakelas-academic-service": {
+        "branch": "main",
+        "head": "f7eb995b0005134d61ee00ed35d9993f73fd44f9",
+        "dirty": false
+      },
+      "kelolakelas-billing-service": {
+        "branch": "main",
+        "head": "03fb0815e7bb8ceaf83135a0dfc1cf5b27a3a9e2",
+        "dirty": false
+      },
+      "kelolakelas-chat-service": {
+        "branch": "main",
+        "head": "2de8ce6e20f79cb7362c8a886a875070ab09d96f",
+        "dirty": false
+      },
+      "kelolakelas-docs": {
+        "branch": "main",
+        "head": "c3f69ccbe1eb7c502eadada5df9be6cfbebb07d5",
+        "dirty": false
+      }
+    }
+  },
+  "repositories": {
+    "kelolakelas-web": {
+      "branch": "main",
+      "head": "2ca20fabe286e35d9872da3f80224b299a925076",
+      "dirty": false
+    },
+    "kelolakelas-api-gateway": {
+      "branch": "main",
+      "head": "36d56effd1c621a984815f8ccd21845b70ab3e3b",
+      "dirty": false
+    },
+    "kelolakelas-identity-service": {
+      "branch": "main",
+      "head": "7808fe515e51f2228e004bf969472f8fc92e8258",
+      "dirty": false
+    },
+    "kelolakelas-academic-service": {
+      "branch": "main",
+      "head": "f7eb995b0005134d61ee00ed35d9993f73fd44f9",
+      "dirty": false
+    },
+    "kelolakelas-billing-service": {
+      "branch": "main",
+      "head": "03fb0815e7bb8ceaf83135a0dfc1cf5b27a3a9e2",
+      "dirty": false
+    },
+    "kelolakelas-chat-service": {
+      "branch": "main",
+      "head": "2de8ce6e20f79cb7362c8a886a875070ab09d96f",
+      "dirty": false
+    },
+    "kelolakelas-docs": {
+      "branch": "main",
+      "head": "c3f69ccbe1eb7c502eadada5df9be6cfbebb07d5",
+      "dirty": false
+    }
+  }
+}

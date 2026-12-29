@@ -1,0 +1,160 @@
+{
+  "status": "verified",
+  "project": {
+    "key": "backend-rust",
+    "id": "P-KEL-35",
+    "uuid": "21bbe8f0-5ac4-4f0e-ae0c-8592efaa973b",
+    "name": "Migrasi backend KelolaKelas ke Rust secara lokal",
+    "url": "https://linear.app/farid-zamani/project/migrasi-backend-kelolakelas-ke-rust-secara-lokal-6bf8d993c076",
+    "priority": "High",
+    "status": "Backlog"
+  },
+  "issues": {
+    "fondasi-kontrak-rust": {
+      "id": "KEL-235",
+      "uuid": "aca8a779-06a7-430e-b6b3-123f7dcc4f8f",
+      "url": "https://linear.app/farid-zamani/issue/KEL-235/bangun-fondasi-kontrak-dan-stack-lokal-rust",
+      "title": "Bangun fondasi kontrak dan stack lokal Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "api-gateway",
+        "identity",
+        "academic",
+        "billing",
+        "chat",
+        "Refactor"
+      ],
+      "complexity": "very-high",
+      "blockedBy": []
+    },
+    "gateway-rust": {
+      "id": "KEL-236",
+      "uuid": "4fe30d08-9c91-498f-8a90-fccd49fef04f",
+      "url": "https://linear.app/farid-zamani/issue/KEL-236/alihkan-api-gateway-ke-rust",
+      "title": "Alihkan API Gateway ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "api-gateway",
+        "Refactor"
+      ],
+      "complexity": "critical",
+      "blockedBy": [
+        "KEL-235"
+      ]
+    },
+    "chat-rust": {
+      "id": "KEL-237",
+      "uuid": "6d97f252-6b56-4265-b836-1c2c600c5125",
+      "url": "https://linear.app/farid-zamani/issue/KEL-237/alihkan-chat-rest-dan-websocket-ke-rust",
+      "title": "Alihkan Chat REST dan WebSocket ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "chat",
+        "Refactor"
+      ],
+      "complexity": "very-high",
+      "blockedBy": [
+        "KEL-236"
+      ]
+    },
+    "identity-rust": {
+      "id": "KEL-238",
+      "uuid": "539e6dad-af84-4d93-ad28-9172c0cac4d5",
+      "url": "https://linear.app/farid-zamani/issue/KEL-238/alihkan-identity-http-dan-grpc-ke-rust",
+      "title": "Alihkan Identity HTTP dan gRPC ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "identity",
+        "Refactor"
+      ],
+      "complexity": "critical",
+      "blockedBy": [
+        "KEL-236"
+      ]
+    },
+    "academic-read-rust": {
+      "id": "KEL-239",
+      "uuid": "3333b265-2554-4b82-871d-05f7829af2bf",
+      "url": "https://linear.app/farid-zamani/issue/KEL-239/alihkan-pembacaan-inti-academic-ke-rust",
+      "title": "Alihkan pembacaan inti Academic ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "academic",
+        "Refactor"
+      ],
+      "complexity": "very-high",
+      "blockedBy": [
+        "KEL-236"
+      ]
+    },
+    "academic-write-rust": {
+      "id": "KEL-240",
+      "uuid": "4ab437a8-a880-4655-bb2b-327a5e6bd24e",
+      "url": "https://linear.app/farid-zamani/issue/KEL-240/alihkan-mutasi-dan-worker-academic-ke-rust",
+      "title": "Alihkan mutasi dan worker Academic ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "academic",
+        "billing",
+        "chat",
+        "identity",
+        "Refactor"
+      ],
+      "complexity": "critical",
+      "blockedBy": [
+        "KEL-239",
+        "KEL-237",
+        "KEL-238"
+      ]
+    },
+    "billing-read-rust": {
+      "id": "KEL-241",
+      "uuid": "e9d3e23d-b7cc-4e20-92ad-c752dc9a309e",
+      "url": "https://linear.app/farid-zamani/issue/KEL-241/alihkan-pembacaan-dan-laporan-billing-ke-rust",
+      "title": "Alihkan pembacaan dan laporan Billing ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "billing",
+        "Refactor"
+      ],
+      "complexity": "very-high",
+      "blockedBy": [
+        "KEL-236"
+      ]
+    },
+    "billing-write-rust": {
+      "id": "KEL-242",
+      "uuid": "9d26088d-ce51-434d-a74e-3bad74659396",
+      "url": "https://linear.app/farid-zamani/issue/KEL-242/alihkan-mutasi-callback-dan-worker-billing-ke-rust",
+      "title": "Alihkan mutasi, callback, dan worker Billing ke Rust",
+      "status": "Backlog",
+      "priority": "High",
+      "estimate": 3,
+      "labels": [
+        "billing",
+        "academic",
+        "api-gateway",
+        "Refactor"
+      ],
+      "complexity": "critical",
+      "blockedBy": [
+        "KEL-241",
+        "KEL-240"
+      ]
+    }
+  }
+}
