@@ -1,5 +1,9 @@
 # Operations
 
+## GKE Rust staging deployment (offline-ready; live apply pending)
+
+Infrastructure-as-code, Kubernetes manifests, OIDC Artifact Registry publishing workflows, migration-before-rollout release automation, and rollback/DR drills live in the private `kelolakelas/kelolakelas-infra` repository (**GKE Standard**, `asia-southeast2`). See the [staging operations runbook](runbooks/gke-rust-staging-operations.md), [readiness evidence](evidence/kel282-gke-rust-readiness.md), [ADR 0093](adr/0093-gke-standard-terraform-foundation.md), [ADR 0094](adr/0094-gke-data-services-and-worker-isolation.md), and [ADR 0095](adr/0095-gke-gateway-ingress-and-staging-release-pipeline.md). No live GCP resources have been provisioned yet.
+
 ## Rust database preparation
 
 Run the standalone `kel-db migrate <service> <database>` for each service before rollout. Use `kel-db seed identity <database>` for Identity bootstrap after successful migration. Stop on any failure. See the [operating procedure and compatibility evidence](evidence/kel283-kel287-kel288-database.md) for connection requirements, clean versions, recovery and verification.
