@@ -2,13 +2,13 @@
 
 **Implemented** in each Rust repository. The default `server` target builds the named binary with `cargo build --locked --release --bin` on Rust 1.100.1. The runtime uses Distroless `cc-debian13:nonroot` with the system CA bundle and UID/GID 65532. The executable is the container entrypoint and receives SIGTERM directly. The image contains no source tree, build tools or test probe. The build context admits the Cargo manifests, source and the CI HTTPS example. Inject runtime configuration at startup.
 
-| Repository | Binary | Ports | PR | Revision |
-| --- | --- | --- | --- | --- |
-| kelolakelas-api-gateway-rust | `kel-gateway` | 8000 | [#37](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/37) | `552e7abe3ba7ec22c7997bc6026f0a056637a7ce` |
-| kelolakelas-identity-service-rust | `identity-server` | 8080, 50051 | [#13](https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/13) | `3775f661a7ed0e213e6ba3f4123c76b02abb235e` |
-| kelolakelas-academic-service-rust | `academic-server` | 8081 | [#11](https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/11) | `5366a775cb827755ebe8489d3eef45f529606909` |
-| kelolakelas-billing-service-rust | `billing-server` | 8082 | [#12](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/12) | `3a6951e7f591ddacb5ba00577cd56cdf4e96b25a` |
-| kelolakelas-chat-service-rust | `chat-server` | 8083 | [#9](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/9) | `69078613f445eb4657484a3fabe554ece1b54d9b` |
+| Repository | Binary | Ports | PR | Tested PR head | Merge on main |
+| --- | --- | --- | --- | --- | --- |
+| kelolakelas-api-gateway-rust | `kel-gateway` | 8000 | [#37](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/37) | `552e7abe3ba7ec22c7997bc6026f0a056637a7ce` | `64747ec99949c59ec61a2c307ebf313b108dc477` |
+| kelolakelas-identity-service-rust | `identity-server` | 8080, 50051 | [#13](https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/13) | `3775f661a7ed0e213e6ba3f4123c76b02abb235e` | `f8078399ae927e2569b3fda7cb462deec73d7a49` |
+| kelolakelas-academic-service-rust | `academic-server` | 8081 | [#11](https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/11) | `5366a775cb827755ebe8489d3eef45f529606909` | `31a27623352eda1034b9b7f1335fb984e575be1c` |
+| kelolakelas-billing-service-rust | `billing-server` | 8082 | [#12](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/12) | `3a6951e7f591ddacb5ba00577cd56cdf4e96b25a` | `5ace7e813c58800a80958036026ffc3d2469ecab` |
+| kelolakelas-chat-service-rust | `chat-server` | 8083 | [#9](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/9) | `0a8cb2e0e7e93e27f8008ea0f1922caf770d377a` | `25502ea74ebc7f411de9de95c37e2bf4e4a78bc3` |
 
 ## Build and verify
 
