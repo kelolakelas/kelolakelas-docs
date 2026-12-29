@@ -21,6 +21,7 @@
 | Wave 7A | KEL-296 | `kelolakelas-infra` | [#8](https://github.com/kelolakelas/kelolakelas-infra/pull/8) | `9636bd0` | `CI/gate` passed (`test_e2e_harness.py`) |
 | Wave 7B | KEL-297 | `kelolakelas-infra` | [#9](https://github.com/kelolakelas/kelolakelas-infra/pull/9) | `058cf5e` | `CI/gate` passed (`test_capacity_resilience.py`) |
 | Wave 7C | KEL-298 | `kelolakelas-infra` | [#10](https://github.com/kelolakelas/kelolakelas-infra/pull/10) | `d3452e3` | `CI/gate` passed (`test_rollback_and_dr.py`) |
+| Dev Budget | — | `kelolakelas-infra` | [#11](https://github.com/kelolakelas/kelolakelas-infra/pull/11) | `7298393` | `CI/gate` + `Terraform Staging/staging-plan` passed across `dev-budget`, `staging`, `production` |
 
 ## Decisions & Documentation
 
@@ -31,14 +32,16 @@
 
 ## Cost & Capacity Baseline (`asia-southeast2`, Estimate Only)
 
+- **`dev-budget`:** ~USD 26.7/month (target <= USD 40/month GCP credit; zonal GKE Free Tier `asia-southeast2-a`, 1× `e2-standard-2` Spot + 30 GB disk, 1 public IPv4, Cloudflare Tunnel, external Neon + Upstash free tiers, minimal AR/Secret Manager/logs).
 - **Staging:** ~USD 428/month (1× `e2-standard-4`, zonal Cloud SQL PG 17 `db-custom-2-7680` with `max_connections=1200`, Memorystore Basic 1 GB, NAT + Gateway LB).
 - **Production (3-zone HA):** ~USD 1,159/month (3× `e2-standard-4`, regional Cloud SQL PG 17 `db-custom-4-15360` with `max_connections=2000`, Memorystore Standard HA 2 GB, NAT + Gateway LB).
 
 ## Known Gaps & Risks
 
-1. **GitHub Free branch protection on private `kelolakelas-infra`:** GitHub returned HTTP 403 (`Upgrade to GitHub Pro or make this repository public to enable this feature.`). The repository remains private per decision; all 10 PRs passed `CI/gate` prior to merge manually.
+1. **GitHub Free branch protection on private `kelolakelas-infra`:** GitHub returned HTTP 403 (`Upgrade to GitHub Pro or make this repository public to enable this feature.`). The repository remains private per decision; all 11 PRs passed `CI/gate` prior to merge manually.
 2. **Rust compiled-in DB pool sizes:** Identity (`100`), Academic (`100` API + `25` worker), Billing (`100`), and Chat (`16`) require elevated Cloud SQL `max_connections` (`1200` staging / `2000` prod). Making pool sizes env-configurable is recommended before scaling replicas.
 3. **Single-replica Chat WebSocket hub:** Chat stays at `replicas: 1` (`Recreate`) until a shared pub/sub hub is added.
+4. **Rust server PostgreSQL TLS for Neon (`dev-budget`):** `kel-db` includes `tls-rustls-ring-native-roots` and Gateway/Identity include Redis TLS (`tokio-rustls-comp`) for Upstash, but the four Rust servers (`identity`, `academic`, `billing`, `chat`) compile `sqlx` without TLS features. Enabling `tls-rustls-ring-native-roots` (and ideally configurable `DB_MAX_CONNECTIONS`) is required before connecting `dev-budget` workloads to Neon.
 
 ## Pending Live GCP Execution Checklist
 
