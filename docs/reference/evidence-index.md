@@ -1,5 +1,7 @@
 # Evidence index
 
+**KEL-282, KEL-285, KEL-286, KEL-290–KEL-298:** [GKE Rust deployment readiness & offline CI evidence](../evidence/kel282-gke-rust-readiness.md), [staging operations runbook](../runbooks/gke-rust-staging-operations.md), [ADR 0093](../adr/0093-gke-standard-terraform-foundation.md), [ADR 0094](../adr/0094-gke-data-services-and-worker-isolation.md), and [ADR 0095](../adr/0095-gke-gateway-ingress-and-staging-release-pipeline.md) cover the private `kelolakelas-infra` repository, OIDC image publishing workflows, hardened K8s manifests, worker isolation, Gateway API HTTPS/WSS ingress, release/rollback orchestrators, and Pending Live GCP Execution checklist.
+
 **KEL-284** [Rust Linux server images](../evidence/kel284-rust-server-images.md) covers the runtime contents, ports, CI and local smoke tests.
 
 **KEL-289** [Chat Rust PostgreSQL readiness](../evidence/kel289-chat-readiness.md) covers listener behavior, timeout, database failure and recovery.
