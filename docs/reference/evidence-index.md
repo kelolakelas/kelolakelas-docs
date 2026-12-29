@@ -1,5 +1,7 @@
 # Evidence index
 
+**KEL-284** [Rust Linux server images](../evidence/kel284-rust-server-images.md) covers the runtime contents, ports, CI and local smoke tests.
+
 **KEL-283, KEL-287 and KEL-288:** [Rust database preparation and five-server compatibility](../evidence/kel283-kel287-kel288-database.md) and [ADR 0092](../adr/0092-rust-database-cli.md) cover migration ownership, seed, failure recovery, two database histories and prior image checks.
 
 **KEL-235:** [Local stack verification](../evidence/kel235-local-stack.md), [contract report](../evidence/kel235-contracts.json) and [ADR 0091](../adr/0091-local-rust-stack.md). The report identifies the measured Go and Rust revisions for each contract.

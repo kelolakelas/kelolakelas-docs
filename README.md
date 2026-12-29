@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Verified locally (KEL-284)** All five Linux server images passed startup, liveness, graceful termination and outbound HTTPS checks with a non-root runtime. [Build and test procedure](docs/evidence/kel284-rust-server-images.md).
+
 **Verified locally (KEL-283, KEL-287 and KEL-288)** The standalone Rust CLI migrated four PostgreSQL databases and bootstrapped Identity. Five Rust servers passed startup and scoped access checks on fresh and restored legacy histories, including prior test images. [Evidence and operating procedure](docs/evidence/kel283-kel287-kel288-database.md).
 
 **Verified locally (KEL-235)** The local stack booted with five Rust servers and Next.js. The Go → Rust → Go test matched the control state on both histories. [Contract evidence and runbook](docs/evidence/kel235-local-stack.md).
