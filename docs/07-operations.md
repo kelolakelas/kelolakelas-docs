@@ -1,5 +1,9 @@
 # Operations
 
+## Rust database preparation
+
+Run the standalone `kel-db migrate <service> <database>` for each service before rollout. Use `kel-db seed identity <database>` for Identity bootstrap after successful migration. Stop on any failure. See the [operating procedure and compatibility evidence](evidence/kel283-kel287-kel288-database.md) for connection requirements, clean versions, recovery and verification.
+
 ## KEL-221 initial invoice recovery
 
 When payment is paid but Academic enrollment remains pending, correlate the
