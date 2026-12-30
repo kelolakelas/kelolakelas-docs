@@ -1,6 +1,6 @@
 # KEL-282 GKE Rust Deployment Readiness & Offline Verification Evidence
 
-**Status:** All Wave 1–7 infrastructure-as-code, CI publishing workflows, Kubernetes manifests, release/rollback orchestrators, verification harnesses, ADRs, and runbooks are **Implemented and CI-verified offline**. **Live GCP provisioning (`terraform apply`), Artifact Registry image pushes, and live GKE staging executions remain pending** until a GCP Project ID and domain are attached.
+**Status (updated 2026-12-30):** All Wave 1–7 artifacts were implemented and CI-verified offline. By decision in [ADR 0099](../adr/0099-single-budget-production-environment.md) ([`kelolakelas-infra#16`](https://github.com/kelolakelas/kelolakelas-infra/pull/16), `eea93a0`), `dev-budget`, `staging`, and `production` were consolidated into a **single budget `production` environment** (~USD 26.7/month) while preserving `terraform/modules/data-services` and `terraform/modules/ingress` for future scaling. The 12 remaining staging issues (`KEL-282`, `KEL-285`, `KEL-286`, `KEL-290`–`KEL-298`) were canceled/superseded in Linear, and deferred initial hardening & HA scaling are tracked in Backlog **`KEL-312`**.
 
 ## Merged Pull Requests & Verified Revisions
 
@@ -22,12 +22,14 @@
 | Wave 7B | KEL-297 | `kelolakelas-infra` | [#9](https://github.com/kelolakelas/kelolakelas-infra/pull/9) | `058cf5e` | `CI/gate` passed (`test_capacity_resilience.py`) |
 | Wave 7C | KEL-298 | `kelolakelas-infra` | [#10](https://github.com/kelolakelas/kelolakelas-infra/pull/10) | `d3452e3` | `CI/gate` passed (`test_rollback_and_dr.py`) |
 | Dev Budget | — | `kelolakelas-infra` | [#11](https://github.com/kelolakelas/kelolakelas-infra/pull/11) | `7298393` | `CI/gate` + `Terraform Staging/staging-plan` passed across `dev-budget`, `staging`, `production` |
+| Consolidation | — | `kelolakelas-infra` | [#16](https://github.com/kelolakelas/kelolakelas-infra/pull/16) | `eea93a0` | `CI/gate` + `Terraform Production/production-plan` passed (single budget `production`, preserved `data-services` & `ingress` modules) |
 
 ## Decisions & Documentation
 
 - [ADR 0093: GKE Standard Terraform foundation](../adr/0093-gke-standard-terraform-foundation.md)
 - [ADR 0094: Private data services, Cloud SQL Auth Proxy native sidecar, and worker isolation](../adr/0094-gke-data-services-and-worker-isolation.md)
 - [ADR 0095: OIDC Artifact Registry publishing, Gateway API ingress, and migration-before-rollout](../adr/0095-gke-gateway-ingress-and-staging-release-pipeline.md)
+- [ADR 0099: Consolidate infrastructure to a single budget `production` environment](../adr/0099-single-budget-production-environment.md)
 - [GKE Rust staging operations runbook](../runbooks/gke-rust-staging-operations.md)
 
 ## Cost & Capacity Baseline (`asia-southeast2`, Estimate Only)
