@@ -1,8 +1,8 @@
 # Operations
 
-## GKE Rust staging deployment (offline-ready; live apply pending)
+## GKE Rust production deployment (single environment)
 
-Infrastructure-as-code, Kubernetes manifests, OIDC Artifact Registry publishing workflows, migration-before-rollout release automation, and rollback/DR drills live in the private `kelolakelas/kelolakelas-infra` repository (**GKE Standard**, `asia-southeast2`). See the [staging operations runbook](runbooks/gke-rust-staging-operations.md), [readiness evidence](evidence/kel282-gke-rust-readiness.md), [ADR 0093](adr/0093-gke-standard-terraform-foundation.md), [ADR 0094](adr/0094-gke-data-services-and-worker-isolation.md), and [ADR 0095](adr/0095-gke-gateway-ingress-and-staging-release-pipeline.md). No live GCP resources have been provisioned yet.
+Infrastructure-as-code, Kubernetes manifests, OIDC Artifact Registry publishing workflows, migration-before-rollout release automation, and rollback/DR drills live in the private `kelolakelas/kelolakelas-infra` repository (**GKE Standard**, `asia-southeast2`). KelolaKelas runs a single `production` environment (`kelolakelas-production-gke`, namespace `kelolakelas-prod`, public API `https://api.kelolakelas.com` via Cloudflare Tunnel, Neon PostgreSQL `production` branch, Upstash Redis `kelolakelas-production`). Legacy `dev`/`dev-budget` and `staging` environments are retired. See [readiness evidence](evidence/kel282-gke-rust-readiness.md) and historical ADRs [0093](adr/0093-gke-standard-terraform-foundation.md), [0094](adr/0094-gke-data-services-and-worker-isolation.md), and [0095](adr/0095-gke-gateway-ingress-and-staging-release-pipeline.md).
 
 ## Rust database preparation
 
