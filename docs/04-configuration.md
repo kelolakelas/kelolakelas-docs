@@ -31,3 +31,26 @@ The default window is tomorrow's whole WIB date. Changing the window does not re
 ## Private request chat worker (KEL-226)
 
 **Implemented:** Academic `PRIVATE_REQUEST_CHAT_WORKER_ENABLED` defaults true; `PRIVATE_REQUEST_CHAT_INTERVAL_SECONDS` defaults5, accepts1..3600. Existing CHAT_SERVICE_URL, BILLING_SERVICE_URL and matching INTERNAL_SERVICE_CREDENTIAL must reach the new credential-only contracts. Disabling dispatch retains transactional event capture and owed messages. No background user JWT is configured or stored. Deploy billing read contract and chat migration/protocol first, then Academic migration/producer/worker. Source: academic config/private_chat_test.go and cmd/server/main.go; [ADR0082](adr/0082-durable-private-request-chat-events.md).
+
+
+## Mobile Universal Links & App Links (KEL-302)
+
+`kelolakelas-web` serves `GET`/`HEAD` `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` directly on the `APP_URL` domain (no duplication on `kelolakelas-api-gateway-rust`; ensure `DUITKU_RETURN_URL` shares the `APP_URL` host if Duitku returns are expected to open in the mobile app). Values are public app identifiers (not secrets) read dynamically at request time:
+
+| Variable | Format & validation | Effect |
+|---|---|---|
+| `IOS_TEAM_ID` | 10 uppercase alphanumeric chars (`^[A-Z0-9]{10}$`) | Apple Team ID prefix in `applinks.details[].appID` / `appIDs` |
+| `IOS_BUNDLE_ID` | Reverse-DNS bundle ID (`com.kelolakelas.app`) | Combined with `IOS_TEAM_ID` for `/reset-password*`, `/invitations/*`, `/dashboard/parent/enrollments*`, `/dashboard/parent/chat*` |
+| `ANDROID_PACKAGE_NAME` | Reverse-DNS package name (`com.kelolakelas.app`) | Target `package_name` for `delegate_permission/common.handle_all_urls` |
+| `ANDROID_SHA256_CERT_FINGERS` | Comma-separated SHA-256 hex fingerprints (`XX:XX:...`, 32 bytes) | Trimmed, uppercased, deduplicated into `sha256_cert_fingerprints` (supports debug/release/Play App Signing) |
+
+When any required variable for a platform is unset, blank, or fails validation, the endpoint fails closed with HTTP `404` (`Cache-Control: no-store`) and never publishes placeholder IDs. Verify after setting variables on the web host:
+
+```bash
+curl -si https://<app-host>/.well-known/apple-app-site-association
+curl -sI https://<app-host>/.well-known/apple-app-site-association
+curl -si https://<app-host>/.well-known/assetlinks.json
+curl -sI https://<app-host>/.well-known/assetlinks.json
+```
+
+Expect HTTP `200 OK` (no `301`/`302`/`307`/`308` redirect), `Content-Type: application/json; charset=utf-8`, `X-Content-Type-Options: nosniff`, and `Cache-Control: public, max-age=300` (or `404` with `Cache-Control: no-store` while unconfigured).
