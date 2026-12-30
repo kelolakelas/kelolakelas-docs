@@ -1,5 +1,14 @@
 # Identity API
 
+**Implemented (KEL-304):** mobile device push token registry (`user_device_tokens`, migration `identity/000019`) bound to `auth_sessions` (`sid`) and active `tenant_id` (`NULL` for parents).
+- `PUT /api/v1/devices/push-token` (`Guard::Session`, `Cache-Control: no-store`): body `{ token, platform: "ios"|"android", provider?: "fcm"|"apns", app_version? }`. Idempotent upsert for the same `(user_id, session_id)`; atomically revokes any active row holding the same `token_hash` under another user/session (shared-device safe, serialized with `pg_advisory_xact_lock`). Legacy JWTs without `sid` return `409`. Raw tokens are never logged or returned.
+- `DELETE /api/v1/devices/push-token` (`Guard::Session`, `Cache-Control: no-store`): optional `{ token? }`; revokes matching active token or all active tokens for the caller's session (`{ revoked_count }`).
+- Lifecycle hooks: `logout` (single/all), refresh family reuse revocation, and password reset revoke linked `user_device_tokens` atomically; `POST /api/v1/auth/tenant` syncs `tenant_id` on active tokens for the switched session.
+- Internal credential-only endpoints (NOT exposed on Gateway; guarded by `X-Internal-Service-Credential`, constant-time SHA-256 HMAC check):
+  - `POST /internal/devices/push-tokens/query`: `{ user_ids: uuid[] (1..=200), tenant_id?: uuid }` → active tokens joined with unrevoked unexpired `auth_sessions` and non-deleted `users` (parents bypass tenant filter; non-parents match `tenant_id`).
+  - `POST /internal/devices/push-tokens/prune`: `{ tokens?: string[], token_ids?: uuid[], reason?: string }` (1..=200 combined) → idempotent revocation (`{ pruned_count }`).
+- Rollout: run `kel-db migrate identity` to head `19` before restarting `kel-identity` and `kel-gateway`.
+
 **Implemented (KEL-225):** authenticated existing Teacher invitation acceptance adds `POST /api/v1/invitations/accept` and nullable `tenant_invitations.accepted_member_id` (migration000017). The signed session is bound to the normalized stored email under lock; only active system Teacher accounts and the system Teacher target role are allowed. Existing active target roles are preserved; inactive/deleted collisions, wrong accounts, parents, expired/revoked/unmarked used tokens and arbitrary role grants fail closed. Successful replay returns the same active membership. Verification adds authoritative tenant/role names and existing-account mode; web login retains the invitation and directs the user to KEL-224 tenant selection after success. Apply migration→identity→gateway→web; roll back consumers first and retain replay markers. [ADR0081](../adr/0081-existing-teacher-invitation-acceptance.md) and [evidence](../evidence/kel225-existing-teacher-invitations.md).
 
 ## Own tenant sessions (KEL-224)
