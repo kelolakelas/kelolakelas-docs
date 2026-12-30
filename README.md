@@ -1,5 +1,7 @@
 # KelolaKelas current-state documentation
 
+**Implemented and merged (`P-KEL-38`, `KEL-313`–`KEL-319`)** Automated unit, PostgreSQL 18 / Redis 7 integration, 5-service non-Duitku E2E CI (`ops/e2e/suite.py`), and non-Duitku production smoke checks are merged across all five Rust backend repos and `kelolakelas-infra`. Duitku-specific paths remain intentionally deferred pending payment gateway replacement. [Testing coverage, SHAs, and commands](docs/evidence/rust-testing-coverage.md).
+
 **Verified locally (KEL-284)** All five Linux server images passed startup, liveness, graceful termination and outbound HTTPS checks with a non-root runtime. [Build and test procedure](docs/evidence/kel284-rust-server-images.md).
 
 **Verified locally (KEL-283, KEL-287 and KEL-288)** The standalone Rust CLI migrated four PostgreSQL databases and bootstrapped Identity. Five Rust servers passed startup and scoped access checks on fresh and restored legacy histories, including prior test images. [Evidence and operating procedure](docs/evidence/kel283-kel287-kel288-database.md).
