@@ -91,3 +91,11 @@ scope until expiry or existing revocation; switching is not global logout.
 ## Scoped class editor reads (KEL-227)
 
 **Implemented:** new class detail requires class:read; class schedules additionally require schedule:read. Parent tokens are denied before a store call. Existing live identity and gateway session checks remain, and SQL includes tenant ownership/deletion predicates. Foreign IDs are404, outages503, no-store. No enrollment/payment/parent preload is added. Teacher choices are shared only within one open editor; choices do not authorize a mutation. [ADR0083](adr/0083-scoped-class-editor-reads.md).
+
+## Secret rotation & dual-key verification (`KEL-102`)
+
+**Implemented:** see [ADR 0098](adr/0098-gcp-secret-manager-csi-rotation.md). Sensitive values are never persisted in PostgreSQL, logged, or returned by the API. `secret_rotations` (migration `identity/000020`) records only Secret Manager names, version IDs, status (`pending`/`partial`/`applied`/`failed`/`rolled_back`), reason, deployment states, and operator actor IDs.
+
+- Write-only endpoints `/api/v1/platform/secrets*` require Platform Admin TOTP 2FA (`factor::operator`), reject trailing `\n`/`\r`, and fail closed (`503`) when GCP Secret Manager integration is unconfigured.
+- All five Rust servers accept optional `JWT_SECRET_PREVIOUS` during rotation; `identity`, `academic`, `billing`, and `chat` accept optional `INTERNAL_SERVICE_CREDENTIAL_PREVIOUS` using constant-time HMAC verification.
+- `kelolakelas-infra/scripts/rotate_secret.py` passes new secret payloads strictly via `stdin` (`--data-file=-`), redacts matching substrings from errors/audit output, and disables failed versions on rollback. Opt-in Terraform IAM (`enable_secret_rotation_iam`) grants `secretVersionAdder`/`secretVersionManager` scoped only to application secrets.
