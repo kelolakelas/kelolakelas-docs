@@ -5,7 +5,10 @@ All public business rows below are **Implemented** gateway registrations. Gatewa
 | Method | Public path | Gateway handler → service/downstream path | Auth / role rule | Request → response / important errors | Evidence |
 |---|---|---|---|---|---|
 | POST | `/api/v1/auth/register` | Identity → same | public | `RegisterPayload` → `AuthUserResponse`; 400/409 | gateway:57; identity main:103 |
-| POST | `/api/v1/auth/login` | Identity → same | public | `LoginPayload` → token/user; 400/401 | gateway:58; identity main:104 |
+| POST | `/api/v1/auth/login` | Identity → same | public | `LoginPayload` (optional `device_label`) → token/user + additive `session_id`, `refresh_token`, `access_expires_at`, `refresh_expires_at`; 400/401 | gateway `routes.rs`; identity `auth.rs` (KEL-300) |
+| POST | `/api/v1/auth/refresh` | Identity → same | public (`rate.public`) | `{refresh_token}` → rotated token + `refresh_token` + `session_id` + expiries (`no-store`); reuse revokes family; 400/401/503 | gateway `routes.rs`; identity `auth/refresh.rs` (KEL-300) |
+| POST | `/api/v1/auth/logout` | Identity → same | `Guard::Session` | empty or `{all_devices}` → `{revoked_all}` (`no-store`); revokes `sid` or all user sessions; 400/401/503 | gateway `routes.rs`; identity `auth/refresh.rs` (KEL-300) |
+| GET | `/api/v1/auth/me` | Identity → same | `Guard::Session` | none → `{user_id, email, first_name, last_name, is_parent, is_platform_admin, tenant_id, role_id, member_id, session_id, membership_count, has_multiple_memberships}` (`no-store`); 401/503 | gateway `routes.rs`; identity `auth/refresh.rs` (KEL-300) |
 | POST | `/api/v1/tenants/register` | Identity → same | public | `RegisterTenantRequest` → token/user/tenant; 400/409 | gateway:59; identity main:105 |
 | GET | `/api/v1/invitations/verify` | Identity → same | public | query `token` → invitation; 400/404 | gateway:60; identity main:106 |
 | POST | `/api/v1/invitations/register` | Identity → same | public | invited-user payload → user; 400/404/409 | gateway:61; identity main:107 |

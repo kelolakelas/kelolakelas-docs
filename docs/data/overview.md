@@ -4,7 +4,7 @@ Each stateful service opens its own PostgreSQL database; migrations define the s
 
 | Database owner | Main entities | Cross-system IDs stored without DB FK |
 |---|---|---|
-| Identity | users, tenants, roles, permissions, memberships, invitations, identity financial records | none required internally; tenant/user IDs are canonical source |
+| Identity | users, auth_sessions, auth_refresh_tokens (migration `000018`, KEL-300), tenants, roles, permissions, memberships, invitations, identity financial records | none required internally; tenant/user IDs are canonical source |
 | Academic | categories, classes, students, enrollments, schedules/sessions, attendance, notes, reports | tenant, parent, tutor, reporter IDs |
 | Billing | vouchers, wallets, bank accounts, subscriptions, transactions, ledger, withdrawals | tenant, parent, student, enrollment IDs |
 
