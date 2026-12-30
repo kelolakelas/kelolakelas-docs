@@ -71,3 +71,17 @@ Apply `kel-db migrate chat` to head `5` (`push_notification_outbox`) before enab
 | `chat` | `FCM_SERVICE_ACCOUNT_JSON` / `FCM_ACCESS_TOKEN` | unset | Service account JSON (RS256 OAuth cached) or static bearer token (supply via Secret Manager, never commit) |
 | `chat` | `FCM_OAUTH_TOKEN_URL` | `https://oauth2.googleapis.com/token` | OAuth token endpoint override |
 | `billing` | `CHAT_SERVICE_URL` | unset | Best-effort post-commit notification trigger URL (reuses `INTERNAL_SERVICE_CREDENTIAL`) |
+
+## Operational config control plane & GKE rollout (`KEL-100`, `KEL-101`, `KEL-102`)
+
+`kelolakelas-identity-service-rust` serves the expanded configuration catalog (`src/auth/platform_catalog.json`, 166 entries covering `web`, `api-gateway`, `identity`, `academic`, `billing`, and `chat`) with explicit `apply_mode` classification (`dynamic`, `restart-required`, or `rotation`).
+
+- **Dynamic keys:** `identity/TENANT_REGISTRATION_OPEN`, `academic/PUBLIC_CATALOG_OPEN`, `billing/PLATFORM_FEE_POLICY`.
+- **Restart-required keys:** All other non-secret ConfigMap values (applied via `kelolakelas-infra/scripts/apply_config_rollout.py` with cross-key validation, ordered rollout respecting single-replica `Recreate` workers from `KEL-293`, per-Deployment replica readiness status, and automatic ConfigMap restore/rollback on failure).
+- **Cross-key & bounds checks (enforced in both `identity-rust` and `apply_config_rollout.py`):**
+  - `api-gateway`: `SERVER_WRITE_TIMEOUT_SECONDS > PROXY_UPSTREAM_TIMEOUT_SECONDS`; `TRUSTED_PROXY_CIDRS` and `TRUSTED_CLIENT_IP_HEADER` must be paired and reject `/0` or zones; `APP_URL` must be an origin without path/query/userinfo.
+  - `billing`: `SUBSCRIPTION_PAYMENT_REMINDER_INTERVAL_DAYS < SUBSCRIPTION_PAYMENT_EXPIRY_PERIOD_DAYS`; `WITHDRAWAL_MINIMUM_AMOUNT >= 10000`.
+  - `academic`: `SESSION_GENERATION_HORIZON_MONTHS` in `1..=12`.
+  - All Rust services: `DB_MAX_CONNECTIONS` in `1..=200` (`1..=20` in `dev-budget` rollout script); `DB_WRITER_MAX_CONNECTIONS` in `1..=100`.
+- **Dual-key secret rotation env vars (`KEL-102`):** optional `JWT_SECRET_PREVIOUS` (all five Rust servers) and `INTERNAL_SERVICE_CREDENTIAL_PREVIOUS` (`identity`, `academic`, `billing`, `chat`) enable zero-downtime key verification fallback during rotation windows. Signing and outbound calls always use the primary secret.
+- **Identity GCP Secret Manager control plane env vars:** `GCP_SECRET_MANAGER_PROJECT_ID`, `GCP_SECRET_MANAGER_ENABLED` / `GCP_SECRET_MANAGER_ACCESS_TOKEN`, and optional `GCP_SECRET_MANAGER_API_BASE` (fails closed HTTP `503` when unset).

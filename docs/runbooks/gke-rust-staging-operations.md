@@ -83,3 +83,28 @@ python3 -B scripts/release_staging.py \
 
   When `cloudflared` is present in the rendered overlay, `release_staging.py` rolls it out after `kel-gateway`.
 - **Neon TLS prerequisite:** `kel-db` already includes `tls-rustls-ring-native-roots`, and Gateway/Identity already include Redis TLS (`tokio-rustls-comp`) for Upstash. However, the four Rust servers (`identity`, `academic`, `billing`, `chat`) still compile `sqlx` without TLS features and with hardcoded pool sizes; enable `tls-rustls-ring-native-roots` (and ideally configurable `DB_MAX_CONNECTIONS`) before deploying against Neon.
+
+## 7. Operational Config Rollout & Secret Rotation (`KEL-100`, `KEL-101`, `KEL-102`)
+
+Apply identity migration `000020_configuration_rollout_and_secrets.up.sql` (`schema_heads.identity: 20`) before enabling the new `kel-identity` and `kel-gateway` images.
+
+- **Non-secret ConfigMap rollout & rollback:**
+  ```bash
+  python3 -B scripts/apply_config_rollout.py \
+    --application academic \
+    --environment dev-budget \
+    --namespace kelolakelas-dev \
+    --updates-json updates.json \
+    --dry-run
+  ```
+  Validates cross-key invariants and `DB_MAX_CONNECTIONS` environment budgets before patching only specified keys, restarts APIs before `Recreate` workers (`KEL-293`), checks replica readiness, and automatically restores previous ConfigMap values and restarts affected Deployments on failure.
+- **GCP Secret Manager + GKE CSI rotation:**
+  ```bash
+  printf '%s' "$NEW_SECRET" | python3 -B scripts/rotate_secret.py \
+    --project-id kelolakelas-519217 \
+    --environment dev-budget \
+    --namespace kelolakelas-dev \
+    --secret-key jwt-secret \
+    --dry-run
+  ```
+  Payload is read exclusively from `stdin` (no trailing `\n`/`\r`), added via `gcloud secrets versions add --data-file=-`, never placed in CLI arguments or audit JSON, and automatically disabled on rollback if any consumer Deployment fails readiness. For `jwt-secret` and `internal-service-credential`, set `JWT_SECRET_PREVIOUS` / `INTERNAL_SERVICE_CREDENTIAL_PREVIOUS` before rotating to keep active sessions and internal calls healthy during the rollout window.
