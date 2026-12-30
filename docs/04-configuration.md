@@ -54,3 +54,20 @@ curl -sI https://<app-host>/.well-known/assetlinks.json
 ```
 
 Expect HTTP `200 OK` (no `301`/`302`/`307`/`308` redirect), `Content-Type: application/json; charset=utf-8`, `X-Content-Type-Options: nosniff`, and `Cache-Control: public, max-age=300` (or `404` with `Cache-Control: no-store` while unconfigured).
+
+
+## Mobile push notification worker (KEL-305)
+
+Apply `kel-db migrate chat` to head `5` (`push_notification_outbox`) before enabling the new `kel-chat` binary. `kel-chat` runs in safe no-op mode when FCM credentials or `IDENTITY_SERVICE_URL` are unset.
+
+| Service | Variable | Default / bounds | Effect |
+|---|---|---|---|
+| `chat` | `PUSH_WORKER_ENABLED` | `true` (`true`/`false`) | Enables background outbox dispatcher |
+| `chat` | `PUSH_WORKER_INTERVAL_SECONDS` | `5` (`1–3600`) | Poll interval |
+| `chat` | `PUSH_MAX_ATTEMPTS` | `8` (`1–20`) | Terminal `failed` cap with exponential backoff (5 s → 3600 s) |
+| `chat` | `IDENTITY_SERVICE_URL` | unset | Base URL for Identity internal token query/prune endpoints |
+| `chat` | `FCM_BASE_URL` | `https://fcm.googleapis.com` | Validated HTTP/HTTPS override for isolated test sinks |
+| `chat` | `FCM_PROJECT_ID` | unset | Firebase/GCP project ID for FCM HTTP v1 |
+| `chat` | `FCM_SERVICE_ACCOUNT_JSON` / `FCM_ACCESS_TOKEN` | unset | Service account JSON (RS256 OAuth cached) or static bearer token (supply via Secret Manager, never commit) |
+| `chat` | `FCM_OAUTH_TOKEN_URL` | `https://oauth2.googleapis.com/token` | OAuth token endpoint override |
+| `billing` | `CHAT_SERVICE_URL` | unset | Best-effort post-commit notification trigger URL (reuses `INTERNAL_SERVICE_CREDENTIAL`) |

@@ -1,5 +1,7 @@
 # Billing service (`kelolakelas-billing-service`)
 
+**Implemented (KEL-305), best-effort push/inbox triggers:** post-commit callbacks (`paid`/`failed`), first renewal invoice creation (`workers/renewal.rs`), and expired invoice sweeps (`workers.rs`) call Chat's credential-only `POST /internal/notifications` (`billing_paid`, `billing_failed`, `billing_renewal`, `billing_expired`) with stable idempotency keys (`billing:<kind>:<transaction_id>`). Missing `CHAT_SERVICE_URL`/`INTERNAL_SERVICE_CREDENTIAL` is a safe no-op; delivery errors are logged (`billing chat_notify_failed`) without failing settlement or workers.
+
 **KEL-235.** Rust Billing exposes liveness and database readiness on both invoice profiles. The cancellation replay omits reconciliation fields for an already cancelled invoice, matching the Go enrollment lookup. [Evidence](../evidence/kel235-local-stack.md).
 
 **Verified locally (KEL-242).** Wait for the current owner to exit before starting the other runtime against the same database. The Go rollback fix uses the stored lifecycle claim timestamp. [Handoff evidence](../evidence/kel242-billing-handoff.md).

@@ -31,7 +31,7 @@ Sibling services write system messages directly to chat without user JWTs. `POST
 
 | Method | Route | Input | Success |
 |---|---|---|---|
-| POST | `/internal/notifications` | `{"tenant_id":"<UUID>","parent_user_id":"<UUID>","body":"plain text","idempotency_key":"stable sender key"}` with `X-Internal-Service-Credential: <shared credential>` | 201 with the message when new, 200 with the existing message on idempotent replay |
+| POST | `/internal/notifications` | `{"tenant_id":"<UUID>","parent_user_id":"<UUID>","body":"plain text","idempotency_key":"stable sender key","kind?":"system_notification|billing_paid|billing_failed|billing_renewal|billing_expired","enrollment_id?":"<UUID>","transaction_id?":"<UUID>"}` with `X-Internal-Service-Credential: <shared credential>` | 201 with the message when new, 200 with the existing message on idempotent replay |
 
 The credential is compared constant-time (SHA-256 + `subtle.ConstantTimeCompare`, ported from academic's `InternalServiceAuth` to `net/http`); a missing or wrong credential answers 401, and an unconfigured server credential fails closed on every request. Invalid UUIDs, an empty/overlong body, a missing key, unknown fields, or trailing JSON answer 400; non-POST answers 405; upstream store failure answers 503 or generic 500.
 
