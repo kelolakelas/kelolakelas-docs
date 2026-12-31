@@ -69,7 +69,7 @@ Apply `kel-db migrate chat` to head `5` (`push_notification_outbox`) before enab
 | `chat` | `FCM_BASE_URL` | `https://fcm.googleapis.com` | Validated HTTP/HTTPS override for isolated test sinks |
 | `chat` | `FCM_PROJECT_ID` | unset | Firebase/GCP project ID for FCM HTTP v1 |
 
-## Audit P0–P2 runtime & build hardening (KEL-320–KEL-325, PRs open)
+## Audit P0–P2 runtime & build hardening (KEL-320–KEL-325)
 
 - **Rust DB pools:** `identity`, `academic` (read + writer), `billing`, and `chat` all enforce `acquire_timeout(5s)`.
 - **Academic catalog caching (KEL-324):** `CATALOG_POLICY_CACHE_TTL_SECONDS` (default 15 s) caches both `open` and `closed` policy outcomes with single-flight refresh; errors remain fail-closed and uncached. Tenant location overlays are cached in-process for `CATALOG_TENANT_INFO_TTL_MINUTES` (default 5 min) with single-flight refresh.
