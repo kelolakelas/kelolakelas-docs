@@ -32,7 +32,13 @@
 
 ## CI Execution Model
 
-- All five Rust repositories keep `gate` on `ubuntu-latest` (with Docker service containers for PostgreSQL 18 and/or Redis 7) and `gate-macos` on `macos-latest` (no Docker services).
+- All five Rust repositories run `gate` on `ubuntu-latest` (with Docker service containers for PostgreSQL 18 and/or Redis 7), and `kelolakelas-api-gateway-rust` additionally runs `e2e` on `ubuntu-latest`.
+- **Implemented (2026-12-31):** The redundant `gate-macos` (`macos-latest`) job was removed from `.github/workflows/ci.yml` in all five Rust repositories because production container images target `linux/amd64` only, branch protection on `main` requires only `gate`, and `macos-latest` runner cancellations could mark the `CI` workflow non-success and block `Publish Images` (`workflow_run.conclusion == 'success'`). Historical `KEL-313`–`KEL-319` rows above retain the checks that ran on those PRs, and immutable `KEL-249` spike manifests (`ops/local/pins/proto.json`) were left unchanged. `kelolakelas-ios` remains the only repository running CI on `macos-latest`.
+  - `kelolakelas-academic-service-rust`: [#17](https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/17) (`274e333378fe8c1891b77b9d3c965d18e05aa86b`)
+  - `kelolakelas-api-gateway-rust`: [#47](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/47) (`3302e6273448728b5285d31af3a28d91b4db72ad`)
+  - `kelolakelas-billing-service-rust`: [#19](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/19) (`441db2e6090ce27ae14843d0b4816571052974d1`)
+  - `kelolakelas-chat-service-rust`: [#16](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/16) (`ad61944e59f8bc763b2d056f257b0515028394c7`)
+  - `kelolakelas-identity-service-rust`: [#22](https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/22) (`8ba2a6fb5e48292c383d7884223c451718cb56f1`)
 - DB and Redis integration tests carry `#[ignore = "requires PostgreSQL"]` or `#[ignore = "requires Redis"]`, panic when `CI_REQUIRE_DB_TESTS=1` or `CI_REQUIRE_REDIS_TESTS=1` is set without the matching connection URL env var, and run in `gate` via `-- --include-ignored`.
 - Canonical SQL migrations reside in `kelolakelas-api-gateway-rust/ops/database/migrations/{identity,academic,billing,chat}/*.up.sql` and `ops/database/src/identity_seed.sql`. Migrations run in numeric prefix order, and `identity_seed.sql` runs in a single transaction (`psql -1`).
 

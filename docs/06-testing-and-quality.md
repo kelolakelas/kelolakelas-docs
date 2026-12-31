@@ -59,3 +59,17 @@ Academic `TestClassDeletionPostgres` runs with `KEL196_TEST_DSN`, already suppli
 ## KEL-231 web verification (02 November 2026)
 
 **Observed:** web branch `skinel123/kel-231-pusatkan-seluruh-modal-web-termasuk-tambah-anak-dari-detail` on `a3bc1db` passes the default suite (173 files passed, 4 skipped; 1910 tests passed, 10 existing opt-in skips), `npm run lint`, `npx tsc --noEmit`, production `npm run build -- --webpack`, `git diff --check` and `npm audit --omit=dev --audit-level=high` (zero vulnerabilities). `npm run test:modal-browser` passes 23 Chrome checks over 20 native templates at 2px tolerance across desktop/mobile/short-keyboard/zoom-200 viewports, plus live add-child validation-to-success, resize, expansion and removed-trigger acceptance. See [acceptance evidence](evidence/kel231-centered-modal-layout.md); GitHub must independently run the required `gate` before merge.
+
+## Rust backend CI execution model (Linux-only)
+
+**Implemented (2026-12-31):** All five Rust backend repositories run CI exclusively on `ubuntu-latest` (`gate` with PostgreSQL 18 / Redis 7 service containers as needed, plus `e2e` in `kelolakelas-api-gateway-rust`). The redundant `gate-macos` (`macos-latest`) job was removed from `.github/workflows/ci.yml` across all five repositories because production images target `linux/amd64` only, branch protection requires only `gate`, and `macos-latest` runner cancellations could block `Publish Images` (`workflow_run.conclusion == 'success'`). `kelolakelas-ios` remains the only repository using `macos-latest` in CI.
+
+| Repository | Pull Request | Merged `main` SHA | PR Checks |
+|---|---|---|---|
+| `kelolakelas-academic-service-rust` | [#17](https://github.com/kelolakelas/kelolakelas-academic-service-rust/pull/17) | `274e333378fe8c1891b77b9d3c965d18e05aa86b` | `CI/gate` (3m17s) |
+| `kelolakelas-api-gateway-rust` | [#47](https://github.com/kelolakelas/kelolakelas-api-gateway-rust/pull/47) | `3302e6273448728b5285d31af3a28d91b4db72ad` | `CI/gate` (7m6s), `CI/e2e` (3m32s) |
+| `kelolakelas-billing-service-rust` | [#19](https://github.com/kelolakelas/kelolakelas-billing-service-rust/pull/19) | `441db2e6090ce27ae14843d0b4816571052974d1` | `CI/gate` (3m23s) |
+| `kelolakelas-chat-service-rust` | [#16](https://github.com/kelolakelas/kelolakelas-chat-service-rust/pull/16) | `ad61944e59f8bc763b2d056f257b0515028394c7` | `CI/gate` (5m45s) |
+| `kelolakelas-identity-service-rust` | [#22](https://github.com/kelolakelas/kelolakelas-identity-service-rust/pull/22) | `8ba2a6fb5e48292c383d7884223c451718cb56f1` | `CI/gate` (4m9s) |
+
+See [Rust backend testing coverage and CI execution model](evidence/rust-testing-coverage.md).
