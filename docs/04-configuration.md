@@ -68,6 +68,16 @@ Apply `kel-db migrate chat` to head `5` (`push_notification_outbox`) before enab
 | `chat` | `IDENTITY_SERVICE_URL` | unset | Base URL for Identity internal token query/prune endpoints |
 | `chat` | `FCM_BASE_URL` | `https://fcm.googleapis.com` | Validated HTTP/HTTPS override for isolated test sinks |
 | `chat` | `FCM_PROJECT_ID` | unset | Firebase/GCP project ID for FCM HTTP v1 |
+
+## Audit P0–P2 runtime & build hardening (KEL-320–KEL-325)
+
+- **Rust DB pools:** `identity`, `academic` (read + writer), `billing`, and `chat` all enforce `acquire_timeout(5s)`.
+- **Academic catalog caching (KEL-324):** `CATALOG_POLICY_CACHE_TTL_SECONDS` (default 15 s) caches both `open` and `closed` policy outcomes with single-flight refresh; errors remain fail-closed and uncached. Tenant location overlays are cached in-process for `CATALOG_TENANT_INFO_TTL_MINUTES` (default 5 min) with single-flight refresh.
+- **Chat WebSocket & push outbox (KEL-320):** positive per-connection room access rechecks are cached for 5 s (`ACCESS_RECHECK_TTL`); `PushWorker` uses a 120 s reclaim lease, `claimed_at` fencing on final `UPDATE`s, and dispatch concurrency 8. Redis bus reconnects use a 1 s backoff without blocking concurrent callers; hub publishes use a bounded `mpsc(1024)` queue.
+- **Gateway rate limiter (KEL-321):** Redis reconnects use a 1 s backoff and fail open immediately for concurrent requests while a connect is in flight.
+- **Identity login cache write removed (KEL-323):** unused `tenant:<tenant>:role:<role>:permissions` writes on login, refresh, and tenant registration are removed (`invalidate` remains).
+- **Web polling & public catalog cache (KEL-325):** tenant badge and context pollers run every 30 s with hidden-tab guards; `ChatInbox` polls every 10 s only while WebSocket is not `connected`; anonymous `/kelas`, `/kelas/[id]`, and `/tenant/[id]` catalog reads pass `{ revalidateSeconds: 60, forwardClientIp: false }`.
+- **Rust release builds:** all five Rust repositories set `[profile.release]` (`lto = "thin"`, `codegen-units = 1`, `strip = "debuginfo"`) and BuildKit cache mounts for Cargo git and `/build/target`.
 | `chat` | `FCM_SERVICE_ACCOUNT_JSON` / `FCM_ACCESS_TOKEN` | unset | Service account JSON (RS256 OAuth cached) or static bearer token (supply via Secret Manager, never commit) |
 | `chat` | `FCM_OAUTH_TOKEN_URL` | `https://oauth2.googleapis.com/token` | OAuth token endpoint override |
 | `billing` | `CHAT_SERVICE_URL` | unset | Best-effort post-commit notification trigger URL (reuses `INTERNAL_SERVICE_CREDENTIAL`) |
